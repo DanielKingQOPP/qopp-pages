@@ -26,6 +26,8 @@ img,video,canvas,picture{-webkit-user-drag:none;user-select:none;-webkit-user-se
 addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest(M))e.preventDefault()});
 addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(M))e.preventDefault()});})();</script>
 
+<link rel="preload" as="image" href="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-desktop.webp" type="image/webp" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-mobile.webp" type="image/webp" media="(max-width:860px)" fetchpriority="high">
 <style>/* Generation and form factor are fixed by the selected catalog section. */
 .catalog-product .product-fixed{display:flex;align-items:center;justify-content:center;cursor:default}
 .catalog-product .product-fixed:hover{border-color:#cfd2d7}
@@ -483,6 +485,7 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 @media(max-width:360px){.product-stats dd{font-size:32px}.nvme-intro .product-stats dd{font-size:29px}.product-stats dd small{font-size:12px}.product-stats dt{min-height:3em}.g-prev{left:10px}.g-next,.g-auto{right:10px}}
 /* Uses the SSD layout and controls; the empty media area reserves owner photos. */
 .catalog-product [hidden]{display:none!important}
+.catalog-product .gallery:not([data-gallery-ready]) picture{visibility:hidden}
 .catalog-product .nvme-title{overflow-wrap:anywhere}
 .catalog-product .pbar-name b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .catalog-product .nvme-opt{overflow-wrap:anywhere}
@@ -933,7 +936,11 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 </div>
 <main id="main" tabindex="-1">
   <section class="nvme-overview has-gallery" id="overview" aria-labelledby="product-title">
-    <div class="gallery" aria-hidden="true"><div class="g-main"></div></div>
+    <div class="gallery" aria-label="Фотографии товара"><div class="g-main"><picture style="--image-scale:1.0;--image-scale-mobile:1.0;--image-x:0.0%;--image-y:0.0%;--image-x-mobile:0.0%;--image-y-mobile:0.0%"><source media="(max-width:860px)" srcset="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-mobile.jpg" type="image/jpeg"><source srcset="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-desktop.webp" type="image/webp"><img id="conf-img" src="assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-desktop.jpg" alt="QOPP Epic 6000, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="2800" height="1352" fetchpriority="high" decoding="async"></picture>
+      <button type="button" class="g-arrow g-prev" aria-label="Предыдущее фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="g-arrow g-next" aria-label="Следующее фото"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="g-auto" aria-label="Приостановить автоперелистывание" aria-pressed="false"><svg class="g-pause" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg><svg class="g-play" width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m6 3 11 7-11 7z"/></svg></button>
+</div><div class="g-thumbs" id="g-thumbs" aria-label="Ракурсы товара"></div></div>
     <div class="nvme-details">
       <div class="nvme-intro">
         <p class="nvme-kicker">Оперативная память · DDR5</p>
@@ -1190,6 +1197,235 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   }
 }
 
+const GAL={
+  "Q1DDR5-UD/6000/32-KIT": [
+    {
+      "src": "assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-desktop.jpg",
+      "webp": "assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-desktop.webp",
+      "mobileSrc": "assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-mobile.jpg",
+      "mobileWebp": "assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-mobile.webp",
+      "thumb": "assets/q1ddr5-ud-6000-32-kit-01-20261130-gallery-thumb.webp",
+      "alt": "QOPP Epic 6000, 32 ГБ, 2 модуля по 16 ГБ, вид спереди",
+      "width": 2800,
+      "height": 1352,
+      "scale": 1.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mobile": 1.0,
+      "mobileOffset": [
+        0.0,
+        0.0
+      ],
+      "thumbScale": 1.0,
+      "thumbOffset": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "src": "assets/q1ddr5-ud-6000-32-kit-02-20261130-gallery-desktop.jpg",
+      "webp": "assets/q1ddr5-ud-6000-32-kit-02-20261130-gallery-desktop.webp",
+      "mobileSrc": "assets/q1ddr5-ud-6000-32-kit-02-20261130-gallery-mobile.jpg",
+      "mobileWebp": "assets/q1ddr5-ud-6000-32-kit-02-20261130-gallery-mobile.webp",
+      "thumb": "assets/q1ddr5-ud-6000-32-kit-02-20261130-gallery-thumb.webp",
+      "alt": "QOPP Epic 6000, 32 ГБ, 2 модуля по 16 ГБ, под углом",
+      "width": 2800,
+      "height": 1352,
+      "scale": 1.0,
+      "offset": [
+        0.0,
+        0.0
+      ],
+      "mobile": 1.0,
+      "mobileOffset": [
+        0.0,
+        0.0
+      ],
+      "thumbScale": 1.0,
+      "thumbOffset": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "Q1DDR5-UD/6000/64-KIT": [
+    {
+      "src": "assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-desktop.jpg",
+      "webp": "assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-desktop.webp",
+      "mobileSrc": "assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.jpg",
+      "mobileWebp": "assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.webp",
+      "thumb": "assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-thumb.webp",
+      "alt": "QOPP Epic 6000, 64 ГБ, 2 модуля по 32 ГБ, вид спереди",
+      "width": 2800,
+      "height": 1352,
+      "scale": 0.974114,
+      "offset": [
+        0.039634,
+        -0.095481
+      ],
+      "mobile": 1.014908,
+      "mobileOffset": [
+        0.051466,
+        -0.181495
+      ],
+      "thumbScale": 1.014354,
+      "thumbOffset": [
+        0.211324,
+        -0.023923
+      ]
+    },
+    {
+      "src": "assets/q1ddr5-ud-6000-64-kit-02-20261130-gallery-desktop.jpg",
+      "webp": "assets/q1ddr5-ud-6000-64-kit-02-20261130-gallery-desktop.webp",
+      "mobileSrc": "assets/q1ddr5-ud-6000-64-kit-02-20261130-gallery-mobile.jpg",
+      "mobileWebp": "assets/q1ddr5-ud-6000-64-kit-02-20261130-gallery-mobile.webp",
+      "thumb": "assets/q1ddr5-ud-6000-64-kit-02-20261130-gallery-thumb.webp",
+      "alt": "QOPP Epic 6000, 64 ГБ, 2 модуля по 32 ГБ, под углом",
+      "width": 2800,
+      "height": 1352,
+      "scale": 0.996835,
+      "offset": [
+        0.0,
+        0.00131
+      ],
+      "mobile": 1.041333,
+      "mobileOffset": [
+        -0.066501,
+        0.033056
+      ],
+      "thumbScale": 1.038889,
+      "thumbOffset": [
+        -0.224537,
+        -0.064815
+      ]
+    }
+  ]
+};
+/* Product gallery: wraparound controls and a 5-second autoplay timer and decoded-image crossfades. */
+const galleryEl=document.querySelector('.gallery');
+const confImg=document.getElementById('conf-img');
+const confPicture=confImg.closest('picture');
+const confSource=confPicture.querySelector('source:not([media])');
+const galleryMobile=matchMedia('(max-width:860px)');
+const confMobileWebp=confPicture.querySelector('source[media][type="image/webp"]')||document.createElement('source');
+const confMobileJpeg=confPicture.querySelector('source[media][type="image/jpeg"]')||document.createElement('source');
+for(const source of [confMobileWebp,confMobileJpeg]){
+  source.media='(max-width:860px)';confPicture.insertBefore(source,confSource);
+}
+confMobileWebp.type='image/webp';confMobileJpeg.type='image/jpeg';
+function galleryAsset(frame){
+  return galleryMobile.matches&&frame.mobileSrc?{src:frame.mobileSrc,webp:frame.mobileWebp}:{src:frame.src,webp:frame.webp};
+}
+const thumbsEl=document.getElementById('g-thumbs');
+const autoButton=galleryEl.querySelector('.g-auto');
+let galKey=null,galIx=0,galAutoTimer,galRequest=0,galTransition=null,galPreload,galReady=false;
+let galPaused=reduced.matches,galHover=false,galVisible=false;
+function scheduleGallery(){
+  clearTimeout(galAutoTimer);
+  if(!galKey||GAL[galKey].length<2||galPaused||galHover||!galVisible||document.hidden||galleryEl.contains(document.activeElement))return;
+  galAutoTimer=setTimeout(()=>showFrame(galIx+1),5000);
+}
+function updateGalleryPause(){
+  autoButton.setAttribute('aria-pressed',String(galPaused));
+  autoButton.setAttribute('aria-label',galPaused?'Включить автоперелистывание':'Приостановить автоперелистывание');
+  scheduleGallery();
+}
+async function showFrame(i){
+  clearTimeout(galAutoTimer);
+  const frames=GAL[galKey];
+  galIx=(i+frames.length)%frames.length;
+  const fr=frames[galIx],request=++galRequest;
+  const asset=galleryAsset(fr),loaded=new Image();let useWebP=!!asset.webp;loaded.src=asset.webp||asset.src;
+  try{
+    await loaded.decode().catch(()=>{useWebP=false;loaded.src=asset.src;return loaded.decode();});
+    if(request!==galRequest)return;
+    // Finish the visible blend before starting the latest requested frame.
+    if(galTransition)await galTransition.finished.catch(()=>{});
+    if(request!==galRequest)return;
+    let previous=null;
+    if(galReady&&!reduced.matches&&confImg.getAttribute('src')!==fr.src){
+      previous=confPicture.cloneNode(true);
+      previous.removeAttribute('id');
+      previous.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+      previous.setAttribute('aria-hidden','true');previous.classList.add('g-previous');
+      previous.querySelector('img').alt='';
+      confPicture.after(previous);
+    }
+    if(useWebP)confSource.srcset=fr.webp;else confSource.removeAttribute('srcset');
+    if(useWebP&&fr.mobileWebp)confMobileWebp.srcset=fr.mobileWebp;else confMobileWebp.removeAttribute('srcset');
+    if(fr.mobileSrc)confMobileJpeg.srcset=fr.mobileSrc;else confMobileJpeg.removeAttribute('srcset');
+    confImg.src=fr.src;confImg.alt=fr.alt;
+    confPicture.style.setProperty('--image-scale',fr.scale||1);
+    confPicture.style.setProperty('--image-scale-mobile',fr.mobile||1);
+    confPicture.style.setProperty('--image-x',(fr.offset?.[0]||0)+'%');
+    confPicture.style.setProperty('--image-y',(fr.offset?.[1]||0)+'%');
+    confPicture.style.setProperty('--image-x-mobile',(fr.mobileOffset?.[0]||0)+'%');
+    confPicture.style.setProperty('--image-y-mobile',(fr.mobileOffset?.[1]||0)+'%');
+    galReady=true;galleryEl.setAttribute('data-gallery-ready','true');
+    if(previous){
+      const blend=previous.animate([{opacity:1},{opacity:0}],{duration:750,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+      galTransition=blend;
+      blend.finished.catch(()=>{}).then(()=>{previous.remove();if(galTransition===blend)galTransition=null;});
+    }
+    Array.from(thumbsEl.children).forEach((b,n)=>{
+      b.classList.toggle('on',n===galIx);
+      b.setAttribute('aria-pressed',String(n===galIx));
+    });
+    const active=thumbsEl.children[galIx];
+    if(active){
+      const strip=thumbsEl.getBoundingClientRect(),thumb=active.getBoundingClientRect();
+      thumbsEl.scrollTo({left:thumbsEl.scrollLeft+thumb.left-strip.left-(strip.width-thumb.width)/2,behavior:reduced.matches?'auto':'smooth'});
+    }
+    // Decode ahead of the next tick so the photo does not wait on the network.
+    if(frames.length>1){
+      const next=frames[(galIx+1)%frames.length];galPreload=new Image();
+      const nextAsset=galleryAsset(next);
+      galPreload.src=nextAsset.webp||nextAsset.src;galPreload.decode().catch(()=>{});
+    }
+    scheduleGallery();
+  }catch{if(request===galRequest)scheduleGallery();}
+}
+function setGallery(key){
+  if(galKey===key||!GAL[key]?.length)return;
+  galKey=key;thumbsEl.replaceChildren();
+  const single=GAL[key].length<2;
+  galleryEl.querySelectorAll('.g-arrow,.g-auto').forEach(b=>b.hidden=single);
+  thumbsEl.hidden=single;
+  GAL[key].forEach((fr,i)=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='g-th'+(i===0?' on':'');
+    const preview=document.createElement('img');
+    preview.src=fr.thumb||fr.webp||fr.src;preview.alt='';preview.width=240;preview.height=240;
+    if(fr.thumbScale)preview.style.transform=`translate(${fr.thumbOffset?.[0]||0}%,${fr.thumbOffset?.[1]||0}%) scale(${fr.thumbScale})`;
+    preview.loading='lazy';preview.decoding='async';b.appendChild(preview);
+    b.setAttribute('aria-label',fr.alt);b.setAttribute('aria-pressed',String(i===0));
+    b.addEventListener('click',()=>showFrame(i));
+    thumbsEl.appendChild(b);
+  });
+  showFrame(0);
+}
+galleryEl.querySelector('.g-prev').addEventListener('click',()=>showFrame(galIx-1));
+galleryEl.querySelector('.g-next').addEventListener('click',()=>showFrame(galIx+1));
+autoButton.addEventListener('click',()=>{galPaused=!galPaused;updateGalleryPause();});
+galleryEl.addEventListener('keydown',e=>{
+  if(!galKey||GAL[galKey].length<2||e.target.closest('.video-peek'))return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();showFrame(galIx+(e.key==='ArrowRight'?1:-1));
+  }
+});
+galleryEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){galHover=true;scheduleGallery();}});
+galleryEl.addEventListener('pointerleave',()=>{galHover=false;scheduleGallery();});
+galleryEl.addEventListener('focusin',scheduleGallery);
+galleryEl.addEventListener('focusout',()=>setTimeout(scheduleGallery,0));
+document.addEventListener('visibilitychange',scheduleGallery);
+reduced.addEventListener('change',e=>{if(e.matches){galPaused=true;if(galTransition)galTransition.finish();updateGalleryPause();}});
+new IntersectionObserver(entries=>{
+  galVisible=entries[0].isIntersecting;scheduleGallery();
+},{threshold:.15}).observe(galleryEl);
+updateGalleryPause();
+
 /* One configurator for RAM, memory cards and USB drives. */
 const productData=JSON.parse(document.getElementById('product-data').textContent);
 const productDefault=productData.variants.find(v=>v.id===productData.defaultId);
@@ -1215,6 +1451,7 @@ if(productParams.has('model')&&!productParams.has('form')){
 let productSelected=chooseProduct(productInitial);
 function renderProduct(){
   const variant=productSelected;
+  if(typeof setGallery==='function')setGallery(variant.id);
   const text=(id,value)=>{document.getElementById(id).textContent=value};
   text('product-title',variant.title);text('product-subtitle',variant.subtitle);
   text('bar-model',variant.title);text('bar-sub',variant.barSubtitle);
