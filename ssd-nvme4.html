@@ -485,7 +485,7 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .video-popover::before{content:'';position:absolute;left:-18px;top:0;width:18px;height:100%}
 .video-close{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#14161cb3;color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .video-close:hover{background:#14161ce6}
-.video-full{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#050505;border-radius:13px}
+.video-full{display:block;width:100%;aspect-ratio:var(--video-ratio,1);object-fit:contain;background:#050505;border-radius:13px}
 @media(max-width:860px){.video-peek{width:64px;height:64px}.video-popover{left:0;top:calc(100% + 12px);width:calc(100vw - 32px)}.video-popover::before{left:0;top:-14px;width:100%;height:14px}}
 
 .video-sound{position:absolute;top:10px;left:10px;z-index:2;backdrop-filter:blur(6px);font:600 12px var(--body);min-height:44px;border:1px solid #ffffff60;border-radius:6px;padding:8px 12px;color:#fff;background:#14161cb3;cursor:pointer;white-space:nowrap}
@@ -1673,6 +1673,8 @@ updateGalleryPause();
 
 /* Silent circular preview; the expanded video requests sound on opening. */
 const videoPeek=document.getElementById('product-video');
+const videoName=videoPeek.dataset.videoName||'Q7000MN';
+const videoRatio=Number(videoPeek.dataset.videoRatio)||1;
 const videoButton=videoPeek.querySelector('.video-peek-button');
 const videoPopover=videoPeek.querySelector('.video-popover');
 const videoTeaser=videoPeek.querySelector('.video-teaser');
@@ -1684,11 +1686,12 @@ function positionProductVideo(){
   if(!videoOpen)return;
   const mobile=innerWidth<=860,rect=videoPeek.getBoundingClientRect();
   const left=mobile?0:rect.width+16;
-  const chrome=videoPopover.offsetHeight-videoPopover.offsetWidth;
+  const chrome=Math.max(0,videoPopover.offsetHeight-videoPopover.offsetWidth/videoRatio);
+  const topLimit=Math.max(16,(document.getElementById('pbar')?.getBoundingClientRect().bottom||0)+12);
   let top=mobile?rect.bottom+12:rect.top;
-  let size=Math.min(640,innerWidth-rect.left-left-16,innerHeight-32-chrome);
-  if(mobile)size=Math.min(size,innerHeight-top-16-chrome);
-  else top=Math.max(16,Math.min(top,innerHeight-size-chrome-16));
+  let size=Math.min(640,innerWidth-rect.left-left-16,(innerHeight-topLimit-16-chrome)*videoRatio);
+  if(mobile)size=Math.min(size,Math.max(120,(innerHeight-top-16-chrome)*videoRatio));
+  top=Math.max(topLimit,Math.min(top,innerHeight-size/videoRatio-chrome-16));
   videoPopover.style.left=left+'px';
   videoPopover.style.top=(top-rect.top)+'px';
   videoPopover.style.width=Math.max(120,size)+'px';
@@ -1721,7 +1724,7 @@ function openProductVideo(open){
   if(!videoOpen)videoStart.hidden=true;
   videoPeek.closest('.nvme-overview').classList.toggle('video-open',videoOpen);
   videoButton.setAttribute('aria-expanded',String(videoOpen));
-  videoButton.setAttribute('aria-label',videoOpen?'Скрыть видео Q7000MN':'Открыть видео Q7000MN');
+  videoButton.setAttribute('aria-label',(videoOpen?'Скрыть видео ':'Открыть видео ')+videoName);
   if(videoOpen){
     if(!videoFull.getAttribute('src'))videoFull.src=videoFull.dataset.src;
     if(!wasOpen){videoFull.muted=false;videoStart.hidden=true;if(videoFull.volume===0)videoFull.volume=1;}
