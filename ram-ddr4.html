@@ -496,6 +496,12 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .catalog-product .product-generation[aria-current="page"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .catalog-product .product-stats dd small{white-space:normal}
 .catalog-product .spec dd{overflow-wrap:anywhere}
+/* Complete owner-supplied layouts: retain their canvas, page order and proportions. */
+.owner-landing{position:relative;z-index:1;width:100%;margin:0;padding:0;background:#000;color:#f4f3ef}
+[data-landing-model][hidden]{display:none!important}
+.owner-landing-strip{display:block;width:100%;margin:0;padding:0;line-height:0}
+.owner-landing-strip img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:0}
+.owner-landing-note{margin:0;padding:20px clamp(20px,4vw,56px) 28px;font:400 12px/1.8 var(--body);color:#c5c7cc;text-align:center}
 
 </style>
 <style id="mobile-fix">
@@ -980,6 +986,17 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <p id="product-status" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </section>
+<section class="owner-landing" data-landing-model="st-u-r4" id="landing-ddr4" aria-label="Обзор DDR4 DIMM" hidden>
+    <template>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-01-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-01-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr4-20261204-clean-p01-01.webp" type="image/webp"><img src="assets/landing-ddr4-20261204-clean-p01-01.jpg" alt="DDR4 DIMM: обзор, часть 1" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-02-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-02-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr4-20261204-clean-p01-02.webp" type="image/webp"><img src="assets/landing-ddr4-20261204-clean-p01-02.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-03-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-03-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr4-20261204-clean-p01-03.webp" type="image/webp"><img src="assets/landing-ddr4-20261204-clean-p01-03.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-04-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-04-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr4-20261204-clean-p01-04.webp" type="image/webp"><img src="assets/landing-ddr4-20261204-clean-p01-04.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-05-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr4-20261204-clean-p01-05-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr4-20261204-clean-p01-05.webp" type="image/webp"><img src="assets/landing-ddr4-20261204-clean-p01-05.jpg" alt="" width="2240" height="883" loading="lazy" decoding="async"></picture>
+    <p class="owner-landing-note">На изображениях показаны отдельные варианты товара. Характеристики выбранной модели и комплектации приведены в конфигураторе и таблице ниже.</p>
+    </template>
+</section>
+
   <section class="specs" id="specs" aria-labelledby="specs-title">
     <div class="wrap">
       <h2 id="specs-title">Характеристики</h2>
@@ -2000,6 +2017,19 @@ new IntersectionObserver(entries=>{
 },{threshold:.15}).observe(galleryEl);
 updateGalleryPause();
 
+/* Only show the layout supplied for the selected model. Other layouts load on demand. */
+function updateProductLanding(model){
+  document.querySelectorAll('[data-landing-model]').forEach(section=>{
+    const models=section.dataset.landingModel.split(' ');
+    const visible=models.includes('*')||models.includes(model);
+    section.hidden=!visible;
+    if(visible){
+      const template=section.querySelector('template');
+      if(template)template.replaceWith(template.content.cloneNode(true));
+    }
+  });
+}
+
 /* One configurator for RAM, memory cards and USB drives. */
 const productData=JSON.parse(document.getElementById('product-data').textContent);
 const productDefault=productData.variants.find(v=>v.id===productData.defaultId);
@@ -2025,6 +2055,7 @@ if(productParams.has('model')&&!productParams.has('form')){
 let productSelected=chooseProduct(productInitial);
 function renderProduct(){
   const variant=productSelected;
+  updateProductLanding(variant.model);
   if(typeof setGallery==='function')setGallery(variant.id);
   const text=(id,value)=>{document.getElementById(id).textContent=value};
   text('product-title',variant.title);text('product-subtitle',variant.subtitle);
