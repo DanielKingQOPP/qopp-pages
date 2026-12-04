@@ -500,13 +500,12 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .video-start{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center;width:64px;height:64px;padding:0;border:1px solid #ffffffa6;border-radius:50%;background:#14161cb3;color:#fff;cursor:pointer;backdrop-filter:blur(6px)}
 .video-start:hover{background:#14161ce6}
 .video-start:focus-visible{outline:2px solid #8dbaff;outline-offset:4px}
-/* Keep every owner-supplied banner whole, in its original order and proportions. */
-.q7-landing{position:relative;z-index:1;background:#000;color:#f4f3ef}
-.q7-landing[hidden]{display:none!important}
-.q7-slide{margin:0;padding:0}
-.q7-slide picture{display:block}
-.q7-slide img{display:block;width:100%;height:auto;max-width:100%}
-.q7-note{margin:0;padding:20px clamp(20px,4vw,56px) 28px;font:400 12px/1.8 var(--body);color:#c5c7cc;text-align:center}
+/* Complete owner-supplied layouts: retain their canvas, page order and proportions. */
+.owner-landing{position:relative;z-index:1;width:100%;margin:0;padding:0;background:#000;color:#f4f3ef}
+[data-landing-model][hidden]{display:none!important}
+.owner-landing-strip{display:block;width:100%;margin:0;padding:0;line-height:0}
+.owner-landing-strip img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:0}
+.owner-landing-note{margin:0;padding:20px clamp(20px,4vw,56px) 28px;font:400 12px/1.8 var(--body);color:#c5c7cc;text-align:center}
 
 </style>
 <link rel="preload" as="image" href="assets/q7000mn-1tb-01-20261130-gallery-desktop.webp" type="image/webp" media="(min-width:861px)" fetchpriority="high">
@@ -1008,15 +1007,16 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <p id="nvme-status" class="sr" role="status" aria-live="polite" aria-atomic="true"></p>
     </div>
   </section>
-  <section class="q7-landing" id="q7000-landing" aria-label="Обзор Q7000MN">
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-01-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-01-20261116.jpg" alt="Q7000MN: оригинальный первый баннер" width="2400" height="1094" loading="lazy" decoding="async"></picture></figure>
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-02-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-02-20261116.jpg" alt="Q7000MN: загрузка и работа системы" width="2400" height="1353" loading="lazy" decoding="async"></picture></figure>
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-03-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-03-20261116.jpg" alt="Q7000MN: производительность" width="2400" height="1353" loading="lazy" decoding="async"></picture></figure>
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-04-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-04-20261116.jpg" alt="Q7000MN: ресурс и надёжность" width="2400" height="1167" loading="lazy" decoding="async"></picture></figure>
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-05-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-05-20261116.jpg" alt="Q7000MN: совместимость" width="2400" height="1167" loading="lazy" decoding="async"></picture></figure>
-    <figure class="q7-slide"><picture><source srcset="assets/q7000mn-landing-06-20261116.webp" type="image/webp"><img src="assets/q7000mn-landing-06-20261116.jpg" alt="Q7000MN: накопитель для PS5" width="2400" height="1167" loading="lazy" decoding="async"></picture></figure>
-    <p class="q7-note">На баннерах показана версия 512 ГБ. Характеристики выбранного объёма приведены в конфигураторе и таблице ниже</p>
-  </section>
+<section class="owner-landing" data-landing-model="Q7000MN" id="landing-q7000mn" aria-label="Обзор Q7000MN">
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-01-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-01-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p01-01.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p01-01.jpg" alt="Q7000MN: обзор, часть 1" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-02-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-02-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p01-02.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p01-02.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-03-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-03-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p01-03.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p01-03.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-04-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-04-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p01-04.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p01-04.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-05-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p01-05-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p01-05.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p01-05.jpg" alt="" width="2240" height="442" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p02-01-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p02-01-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p02-01.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p02-01.jpg" alt="Q7000MN: обзор, часть 2" width="2240" height="1344" loading="lazy" decoding="async"></picture>
+    <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p02-02-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-q7000mn-20261204-p02-02-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-q7000mn-20261204-p02-02.webp" type="image/webp"><img src="assets/landing-q7000mn-20261204-p02-02.jpg" alt="" width="2240" height="925" loading="lazy" decoding="async"></picture>
+    <p class="owner-landing-note">На изображениях показаны отдельные варианты товара. Характеристики выбранной модели и комплектации приведены в конфигураторе и таблице ниже.</p>
+</section>
 
   <section class="specs" id="specs" aria-labelledby="specs-title">
     <div class="wrap">
@@ -1769,9 +1769,17 @@ new IntersectionObserver(entries=>{
   if(!videoInView)openProductVideo(false);else syncProductVideo();
 },{threshold:.1}).observe(videoPeek);
 
-/* The original banners apply to Q7000MN only; specifications remain in the configurator. */
+/* Only show the layout supplied for the selected model. Other layouts load on demand. */
 function updateProductLanding(model){
-  document.getElementById('q7000-landing').hidden=model!=='Q7000MN';
+  document.querySelectorAll('[data-landing-model]').forEach(section=>{
+    const models=section.dataset.landingModel.split(' ');
+    const visible=models.includes('*')||models.includes(model);
+    section.hidden=!visible;
+    if(visible){
+      const template=section.querySelector('template');
+      if(template)template.replaceWith(template.content.cloneNode(true));
+    }
+  });
 }
 
 /* Speeds and NAND: QOPP Product Tech List.xlsx, checked 12.11.2026.
