@@ -865,6 +865,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   </button>
 </nav>
 <div class="cat-drop" id="cat-drop" aria-label="Категории каталога">
+  <a class="cd-item" href="catalog.html">Все товары</a>
   <a class="cd-item current" href="ssd.html">Внутренние SSD</a>
   <a class="cd-item" href="ram.html">Оперативная память</a>
   <div class="cd-sub">
@@ -886,6 +887,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <div class="m-menu" id="m-menu">
   <a class="mi" id="mm-catalog">Каталог</a>
   <div class="mm-sub" hidden>
+    <a class="mm-si" href="catalog.html">Все товары</a>
     <a class="mm-si" href="ssd.html">Внутренние SSD</a>
     <!-- «Оперативная память» снова ссылка на свою страницу (владелец 07.10.2026: с телефона на неё было не попасть), подпункты раскрывает стрелка рядом -->
     <div class="mm-row">
@@ -1537,6 +1539,12 @@ updateGalleryPause();
    TBW and warranty: src/pages/warranty.html. Only documented capacities are selectable. */
 const nvmeData=JSON.parse(document.getElementById('nvme-data').textContent);
 const nvmeState={model:nvmeData.defaultModel,cap:nvmeData.defaultCap};
+const nvmeQuery=new URLSearchParams(location.search);
+if(Object.hasOwn(nvmeData.models,nvmeQuery.get('model'))){
+  nvmeState.model=nvmeQuery.get('model');
+  if(!Object.hasOwn(nvmeData.models[nvmeState.model].variants,nvmeState.cap))nvmeState.cap=Object.keys(nvmeData.models[nvmeState.model].variants)[0];
+}
+if(Object.hasOwn(nvmeData.models[nvmeState.model].variants,nvmeQuery.get('capacity')))nvmeState.cap=nvmeQuery.get('capacity');
 const nvmeNumber=n=>n.toLocaleString('ru-RU');
 function renderNvme(){
   const model=nvmeData.models[nvmeState.model],variant=model.variants[nvmeState.cap];
