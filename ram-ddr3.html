@@ -501,6 +501,19 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 [data-landing-model][hidden]{display:none!important}
 .owner-landing-strip{display:block;width:100%;margin:0;padding:0;line-height:0}
 .owner-landing-strip img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:0}
+.owner-landing-mobile{display:none}
+@media(max-width:860px){
+  .owner-landing-desktop{display:none}
+  .owner-landing-mobile{display:block}
+  .ram-mobile-frequency{padding:30px 8% 34px;text-align:left}
+  .ram-mobile h3{margin:0;font:500 clamp(17px,4.6vw,24px)/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase}
+  .ram-mobile-value{margin:12px 0 30px;color:#0da8eb;font:800 clamp(28px,7vw,40px)/1.35 var(--display)}
+  .ram-mobile-ddr3 .ram-mobile-value{color:#14bda5}
+  .ram-mobile-value small{font-size:.6em;letter-spacing:.1em}
+  .ram-mobile-frequencies{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+  .ram-mobile-copy{max-width:40ch;margin:0;font:400 16px/1.65 var(--body);color:#e0e0e0}
+  .ram-mobile-performance h3{padding:28px 8% 24px}
+}
 .owner-landing-note{margin:0;padding:20px clamp(20px,4vw,56px) 28px;font:400 12px/1.8 var(--body);color:#c5c7cc;text-align:center}
 
 </style>
@@ -894,7 +907,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   </div>
   <a class="cd-item" href="microsd.html">Карты памяти</a>
   <a class="cd-item" href="usb.html">Флеш-накопители</a>
-  <a class="cd-item" href="notebooks.html">Ноутбуки</a>
+  <a class="cd-item" href="qbook-product.html">Ноутбуки</a>
 </div>
 <div class="cat-drop" id="contact-drop" aria-label="Контакты">
   <a class="cd-item" href="support.html">Поддержка</a>
@@ -919,7 +932,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </div>
     <a class="mm-si" href="microsd.html">Карты памяти</a>
     <a class="mm-si" href="usb.html">Флеш-накопители</a>
-    <a class="mm-si" href="notebooks.html">Ноутбуки</a>
+    <a class="mm-si" href="qbook-product.html">Ноутбуки</a>
   </div>
   <a class="mi" href="warranty.html">Гарантия</a>
   <a class="mi" id="mm-contacts">Контакты</a>
@@ -984,11 +997,30 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </div>
   </section>
 <section class="owner-landing" data-landing-model="st-u-r3" id="landing-ddr3" aria-label="Обзор DDR3 DIMM">
+<div class="owner-landing-desktop">
     <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-01-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-01-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr3-20261204-clean-p01-01.webp" type="image/webp"><img src="assets/landing-ddr3-20261204-clean-p01-01.jpg" alt="DDR3 DIMM: обзор, часть 1" width="2240" height="1344" loading="lazy" decoding="async"></picture>
     <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-02-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-02-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr3-20261204-clean-p01-02.webp" type="image/webp"><img src="assets/landing-ddr3-20261204-clean-p01-02.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
     <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-03-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-03-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr3-20261204-clean-p01-03.webp" type="image/webp"><img src="assets/landing-ddr3-20261204-clean-p01-03.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
     <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-04-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-04-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr3-20261204-clean-p01-04.webp" type="image/webp"><img src="assets/landing-ddr3-20261204-clean-p01-04.jpg" alt="" width="2240" height="1344" loading="lazy" decoding="async"></picture>
     <picture class="owner-landing-strip"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-05-mobile.webp" type="image/webp"><source media="(max-width:860px)" srcset="assets/landing-ddr3-20261204-clean-p01-05-mobile.jpg" type="image/jpeg"><source srcset="assets/landing-ddr3-20261204-clean-p01-05.webp" type="image/webp"><img src="assets/landing-ddr3-20261204-clean-p01-05.jpg" alt="" width="2240" height="934" loading="lazy" decoding="async"></picture>
+</div>
+<div class="owner-landing-mobile ram-mobile ram-mobile-ddr3">
+<picture class="owner-landing-strip"><source srcset="assets/landing-ddr3-mobile-hero-20261207.webp" type="image/webp"><img src="assets/landing-ddr3-mobile-hero-20261207.jpg" width="1120" height="512" alt="Оперативная память QOPP DDR3 DIMM" loading="lazy" decoding="async"></picture>
+<div class="ram-mobile-frequency">
+<h3>Тактовая частота</h3>
+<p class="ram-mobile-value">1600 <small>МГц</small></p>
+<h3>Совместимость</h3>
+<p class="ram-mobile-value ram-mobile-frequencies"><span>1066 <small>МГц</small></span><span>1333 <small>МГц</small></span><span>1600 <small>МГц</small></span></p>
+<p class="ram-mobile-copy">Оперативная память DDR3 имеет обратную совместимость с частотами 1066, 1333 и 1600 МГц, что расширяет возможности использования на разных моделях материнских плат.</p>
+</div>
+<picture class="owner-landing-strip"><source srcset="assets/landing-ddr3-mobile-details-20261207.webp" type="image/webp"><img src="assets/landing-ddr3-mobile-details-20261207.jpg" width="1120" height="1028" alt="DDR3: установка модуля, пропускная способность, тайминги и напряжение" loading="lazy" decoding="async"></picture>
+<div class="ram-mobile-performance">
+<h3>Повысь производительность своего устройства</h3>
+<picture class="owner-landing-strip"><source srcset="assets/landing-ddr3-mobile-performance-20261207.webp" type="image/webp"><img src="assets/landing-ddr3-mobile-performance-20261207.jpg" width="1120" height="564" alt="Модуль QOPP DDR3" loading="lazy" decoding="async"></picture>
+</div>
+<picture class="owner-landing-strip"><source srcset="assets/landing-ddr3-mobile-warranty-20261207.webp" type="image/webp"><img src="assets/landing-ddr3-mobile-warranty-20261207.jpg" width="1120" height="453" alt="Бессрочная гарантия QOPP" loading="lazy" decoding="async"></picture>
+</div>
+
     <p class="owner-landing-note">На изображениях показаны отдельные варианты товара. Характеристики выбранной модели и комплектации приведены в конфигураторе и таблице ниже.</p>
 </section>
 
@@ -1024,7 +1056,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <a class="fl" href="ram.html">Оперативная память</a>
       <a class="fl" href="microsd.html">Карты памяти</a>
       <a class="fl" href="usb.html">Флеш-накопители</a>
-      <a class="fl" href="notebooks.html">Ноутбуки</a>
+      <a class="fl" href="qbook-product.html">Ноутбуки</a>
     </div>
     <div class="foot-col">
       <h3>Покупателю</h3>

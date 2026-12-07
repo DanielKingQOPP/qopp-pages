@@ -505,6 +505,19 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 [data-landing-model][hidden]{display:none!important}
 .owner-landing-strip{display:block;width:100%;margin:0;padding:0;line-height:0}
 .owner-landing-strip img{display:block;width:100%;height:auto;max-width:100%;margin:0;border:0}
+.owner-landing-mobile{display:none}
+@media(max-width:860px){
+  .owner-landing-desktop{display:none}
+  .owner-landing-mobile{display:block}
+  .ram-mobile-frequency{padding:30px 8% 34px;text-align:left}
+  .ram-mobile h3{margin:0;font:500 clamp(17px,4.6vw,24px)/1.5 var(--body);letter-spacing:.12em;text-transform:uppercase}
+  .ram-mobile-value{margin:12px 0 30px;color:#0da8eb;font:800 clamp(28px,7vw,40px)/1.35 var(--display)}
+  .ram-mobile-ddr3 .ram-mobile-value{color:#14bda5}
+  .ram-mobile-value small{font-size:.6em;letter-spacing:.1em}
+  .ram-mobile-frequencies{display:flex;flex-direction:column;gap:4px;margin-bottom:20px}
+  .ram-mobile-copy{max-width:40ch;margin:0;font:400 16px/1.65 var(--body);color:#e0e0e0}
+  .ram-mobile-performance h3{padding:28px 8% 24px}
+}
 .owner-landing-note{margin:0;padding:20px clamp(20px,4vw,56px) 28px;font:400 12px/1.8 var(--body);color:#c5c7cc;text-align:center}
 
 </style>
@@ -900,7 +913,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
   </div>
   <a class="cd-item" href="microsd.html">Карты памяти</a>
   <a class="cd-item" href="usb.html">Флеш-накопители</a>
-  <a class="cd-item" href="notebooks.html">Ноутбуки</a>
+  <a class="cd-item" href="qbook-product.html">Ноутбуки</a>
 </div>
 <div class="cat-drop" id="contact-drop" aria-label="Контакты">
   <a class="cd-item" href="support.html">Поддержка</a>
@@ -925,7 +938,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     </div>
     <a class="mm-si" href="microsd.html">Карты памяти</a>
     <a class="mm-si" href="usb.html">Флеш-накопители</a>
-    <a class="mm-si" href="notebooks.html">Ноутбуки</a>
+    <a class="mm-si" href="qbook-product.html">Ноутбуки</a>
   </div>
   <a class="mi" href="warranty.html">Гарантия</a>
   <a class="mi" id="mm-contacts">Контакты</a>
@@ -1051,7 +1064,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <a class="fl" href="ram.html">Оперативная память</a>
       <a class="fl" href="microsd.html">Карты памяти</a>
       <a class="fl" href="usb.html">Флеш-накопители</a>
-      <a class="fl" href="notebooks.html">Ноутбуки</a>
+      <a class="fl" href="qbook-product.html">Ноутбуки</a>
     </div>
     <div class="foot-col">
       <h3>Покупателю</h3>
