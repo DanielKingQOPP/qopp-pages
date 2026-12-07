@@ -172,6 +172,8 @@ html{-webkit-tap-highlight-color:transparent}
    на телефоне места нет, там работает меню; прячутся вместе с логотипом при прокрутке */
 @media (min-width:861px){nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}} /* колонки шапки не растут от длинных крошек, крошки обрезаются многоточием */
 .brand{display:flex;align-items:center;gap:20px;min-width:0;max-width:100%;justify-self:start}
+/* Общий первый пункт каталога выделен на любой странице и ширине экрана. */
+.cat-drop .cd-all,.m-menu .mm-all{font-weight:700}
 .nav-crumbs{display:block;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;}
 .nav-crumbs>*{display:inline}
 .nav-crumbs span[aria-hidden]{margin:0 7px}
@@ -540,7 +542,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <h1 data-t="Такой страницы нет или она в разработке">Такой страницы нет или она в разработке</h1>
     <div class="acts">
       <a class="pbtn pbtn-gold" href="index.html">На главную</a>
-      <a class="pbtn" href="ssd.html">Каталог
+      <a class="pbtn" href="catalog.html">Все товары
         <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -550,6 +552,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <nav class="err-nav" aria-label="Быстрые ссылки">
   <div class="in">
     <b>Куда дальше</b>
+    <a href="catalog.html"><strong>Все товары</strong></a>
     <a href="ssd.html">Внутренние SSD</a>
     <a href="ssd-sata.html">SSD SATA</a>
     <a href="warranty.html">Гарантия</a>

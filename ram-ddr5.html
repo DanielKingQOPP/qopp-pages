@@ -512,6 +512,8 @@ html{-webkit-tap-highlight-color:transparent}
    на телефоне места нет, там работает меню; прячутся вместе с логотипом при прокрутке */
 @media (min-width:861px){nav{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}} /* колонки шапки не растут от длинных крошек, крошки обрезаются многоточием */
 .brand{display:flex;align-items:center;gap:20px;min-width:0;max-width:100%;justify-self:start}
+/* Общий первый пункт каталога выделен на любой странице и ширине экрана. */
+.cat-drop .cd-all,.m-menu .mm-all{font-weight:700}
 .nav-crumbs{display:block;overflow:hidden;text-overflow:ellipsis;margin:0;min-width:0;}
 .nav-crumbs>*{display:inline}
 .nav-crumbs span[aria-hidden]{margin:0 7px}
@@ -870,7 +872,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <img src="assets/logo.png" alt="QOPP. На главную" width="384" height="152">
   </a><p class="nav-crumbs" aria-label="Вы здесь"><a href="index.html">Главная</a><span aria-hidden="true">›</span><a href="udimm.html">Для ПК</a><span aria-hidden="true">›</span><span aria-current="page">DDR5</span></p></div>
   <div class="menu-pill">
-    <a class="mi active" id="mi-catalog">Каталог</a>
+    <a class="mi active" id="mi-catalog" href="catalog.html">Каталог</a>
     <a class="mi" href="warranty.html">Гарантия</a>
     <a class="mi" id="mi-contacts">Контакты</a>
     <a class="mi" href="about.html">О компании</a>
@@ -879,8 +881,9 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </nav>
+
 <div class="cat-drop" id="cat-drop" aria-label="Категории каталога">
-  <a class="cd-item" href="catalog.html">Все товары</a>
+  <a class="cd-item cd-all" href="catalog.html">Все товары</a>
   <a class="cd-item" href="ssd.html">Внутренние SSD</a>
   <a class="cd-item" href="ram.html">Оперативная память</a>
   <div class="cd-sub">
@@ -902,7 +905,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <div class="m-menu" id="m-menu">
   <a class="mi" id="mm-catalog">Каталог</a>
   <div class="mm-sub" hidden>
-    <a class="mm-si" href="catalog.html">Все товары</a>
+    <a class="mm-si mm-all" href="catalog.html">Все товары</a>
     <a class="mm-si" href="ssd.html">Внутренние SSD</a>
     <!-- «Оперативная память» снова ссылка на свою страницу (владелец 07.10.2026: с телефона на неё было не попасть), подпункты раскрывает стрелка рядом -->
     <div class="mm-row">
