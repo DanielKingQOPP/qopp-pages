@@ -386,7 +386,9 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .store-media{position:relative;padding:16px 16px 0;isolation:isolate;background:var(--canvas)}
 .store-photo{display:block;position:relative;aspect-ratio:1.2;overflow:hidden;color:inherit;touch-action:pan-y}
 .store-photo img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transform:translate(var(--photo-x,0),var(--photo-y,0)) scale(var(--photo-scale,1));transition:opacity .18s ease}
-.store-warranty{position:absolute;right:24px;bottom:40px;width:clamp(82px,30%,120px);height:auto;pointer-events:none}
+.store-model-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;container-type:inline-size}
+.store-info .store-model-heading h3{min-width:0;font-size:clamp(20px,8.5cqw,28px)}
+.store-warranty{display:block;width:96px;height:auto;flex:0 0 96px}
 .store-frames{display:flex;justify-content:center;align-items:center;min-height:32px;gap:2px}
 .store-frames button{display:flex;align-items:center;justify-content:center;border:0;background:transparent;width:32px;height:32px;padding:0}
 .store-frames.single button{visibility:hidden}
@@ -459,7 +461,6 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
   .store-grid{grid-template-columns:1fr;margin-top:20px;gap:18px}
   .store-active{padding:16px 0 0}
   .store-media{padding:12px 20px 0}
-  .store-warranty{right:28px;bottom:52px}
   .store-photo{aspect-ratio:1.55}
   .store-info{padding:8px 20px 18px}
   .store-info h3{font-size:26px}
@@ -932,12 +933,11 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-photo" href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q7000MN, 2 ТБ: характеристики и обзор">
       <img src="assets/q7000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q7000mn-2tb-01-20261130-gallery-thumb.webp 480w, assets/q7000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q7000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.99161;--photo-x:-0.993072%;--photo-y:0.578184%">
     </a>
-    <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async">
     <div class="store-frames" aria-label="Фотографии Q7000MN"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
     <p class="store-kind" data-store-kind>M.2 2280 · PCIe 4.0 ×4 · NVMe</p>
-    <h3 id="title-Q7000MN"><a class="store-title-link" data-store-title href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91">Q7000MN</a></h3>
+    <div class="store-model-heading"><h3 id="title-Q7000MN"><a class="store-title-link" data-store-title href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91">Q7000MN</a></h3><img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async"></div>
     <div class="store-options"><fieldset class="store-option" data-option-group="capacity"><legend class="store-option-label">Объём памяти</legend><div><button type="button" data-store-option="capacity" data-store-value="512 ГБ" aria-pressed="false">512 ГБ</button><button type="button" data-store-option="capacity" data-store-value="1 ТБ" aria-pressed="false">1 ТБ</button><button type="button" data-store-option="capacity" data-store-value="2 ТБ" aria-pressed="true">2 ТБ</button></div></fieldset></div>
     <dl class="store-specs" data-store-specs><div><dt>Чтение до</dt><dd>7 000 МБ/с</dd></div><div><dt>Запись до</dt><dd>6 500 МБ/с</dd></div><div><dt>Ресурс записи</dt><dd>1 560 TBW</dd></div></dl>
     <a class="pbtn pbtn-buy store-buy" href="buy.html" aria-label="Где купить Q7000MN, 2 ТБ">Где купить</a>
@@ -1550,8 +1550,6 @@ toTop.addEventListener('click',()=>{
     const p=v.photos[index],img=card.querySelector('.store-photo img');
     img.srcset=p.thumb+' 480w, '+p.src+' 1560w';img.src=p.src;img.alt=p.alt;
     img.style.setProperty('--photo-scale',p.scale);img.style.setProperty('--photo-x',p.x+'%');img.style.setProperty('--photo-y',p.y+'%');
-    const warranty=card.querySelector('.store-warranty');
-    if(warranty)warranty.hidden=index!==0;
     card.querySelectorAll('[data-store-frame]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
   }
   function updateCard(m,available){
