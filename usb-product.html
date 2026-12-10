@@ -404,6 +404,19 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .g-th{flex:none;width:clamp(76px,6vw,104px);height:clamp(76px,6vw,104px);border:1px solid var(--hairline,#ddd);border-radius:10px;background:#fff;overflow:hidden;cursor:pointer;padding:0;transition:border-color .25s var(--ease)}
 .g-th:first-child{margin-left:auto}.g-th:last-child{margin-right:auto}
 .g-th img{display:block;width:100%;height:100%;object-fit:contain}
+/* The Q7000MN reverse photograph has a grey studio backdrop at every capacity.
+   Lift its near-white background and feather only the empty outer margins. */
+.gallery img[src*="/q7000mn-"][src*="-02-20261130-gallery-"]{
+  filter:brightness(1.1);
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);
+  mask-composite:intersect;
+}
+.gallery .g-th img[src*="/q7000mn-"][src*="-02-20261130-gallery-"]{filter:brightness(1.045)}
+@media(max-width:860px){
+  .gallery .g-main img[src*="/q7000mn-"][src*="-02-20261130-gallery-"]{filter:brightness(1.045)}
+}
 .g-th:hover{border-color:rgba(20,22,28,.45)}
 .g-th.on{border:2px solid var(--ink)}
 .g-th:focus-visible{outline:2px solid #2672d5;outline-offset:-4px}
