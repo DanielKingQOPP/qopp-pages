@@ -572,6 +572,9 @@ nav.logo-hide .nav-crumbs{opacity:0;pointer-events:none}
 .agree a:hover{color:#14161c}
 /* --- неактивные «Узнать больше» в каталоге спрятаны, пока у линеек нет своих страниц (решение владельца 05.10.2026) --- */
 .strip-acts .pbtn[aria-disabled="true"]{display:none}
+.strip#all{scroll-margin-top:90px}
+.strip#all .strip-link{text-decoration:none}
+.pbtn.models-link{display:flex;width:fit-content;margin:28px auto 0;min-height:46px;font-size:13px;padding:0 30px;border-radius:13px}
 /* --- логотип в шапке: белый над тёмным, чёрный над светлым, на всех ширинах (01.10.2026) ---
    Основной способ, без скрипта: картинка логотипа прозрачна (остаётся для размера и alt), поверх лежит слой с маской
    по форме логотипа. Слой берёт то, что под ним, обесцвечивает, инвертирует и доводит контраст до предела:
@@ -616,7 +619,8 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip{display:flex;flex-direction:column}
   .strip .strip-title,.strip .strip-cap{position:static;order:-1;transform:none;width:auto;text-align:left;align-items:flex-start;padding:22px 16px 6px}
   /* «Все модели» по центру, как на большом экране (владелец 07.10.2026) */
-  .strip#all .strip-title{text-align:center;align-items:center}
+  .strip#all .strip-title{position:relative;top:auto;text-align:center;align-items:center}
+  .strip#all.mdark .strip-title{color:var(--mobile-title,#f2f0ea)}
   .strip .strip-title{font-size:20px}
   .strip .st-rushp{justify-content:flex-start;text-align:left} /* подпись RUSH+ слева, как у остальных (встреча 21.10.2026) */
   .strip .et,.strip .cap-big .et{height:20px;margin:0}
@@ -923,7 +927,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 </nav>
 
 <div class="cat-drop" id="cat-drop" aria-label="Категории каталога">
-  <a class="cd-item cd-all" href="catalog.html">Все товары</a>
+  <a class="cd-item cd-all" href="catalog.html">Все Товары</a>
   <a class="cd-item" href="ssd.html">Внутренние SSD</a>
   <a class="cd-item current" href="ram.html">Оперативная память</a>
   <div class="cd-sub">
@@ -945,7 +949,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <div class="m-menu" id="m-menu">
   <a class="mi" id="mm-catalog">Каталог</a>
   <div class="mm-sub" hidden>
-    <a class="mm-si mm-all" href="catalog.html">Все товары</a>
+    <a class="mm-si mm-all" href="catalog.html">Все Товары</a>
     <a class="mm-si" href="ssd.html">Внутренние SSD</a>
     <!-- «Оперативная память» снова ссылка на свою страницу (владелец 07.10.2026: с телефона на неё было не попасть), подпункты раскрывает стрелка рядом -->
     <div class="mm-row">
@@ -1072,15 +1076,12 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <!-- все модели -->
     <section class="strip reveal" id="all">
       <h2 class="sr">Все модели памяти SO-DIMM</h2>
-      <span class="strip-link part">
+      <a class="strip-link part" href="catalog.html?category=ram&amp;form=SO-DIMM#store-title" aria-label="Все модели памяти SO-DIMM">
+        <div class="strip-title st-all" aria-hidden="true">Все модели</div>
         <picture><source srcset="assets/sodimm-all.webp" type="image/webp"><img src="assets/sodimm-all.jpg" alt="Модули оперативной памяти QOPP SO-DIMM: DDR3 и DDR4" width="2400" height="656" loading="lazy" decoding="async"></picture>
-      </span>
-      <span class="strip-title st-all" aria-hidden="true">Все модели</span>
+      </a>
       <div class="strip-acts part">
-        <span class="pbtn" aria-disabled="true">Узнать больше
-          <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </span>
-        <a class="pbtn pbtn-buy" href="ram-sodimm-ddr4.html">Купить</a>
+        <a class="pbtn pbtn-buy" href="catalog.html?category=ram&amp;form=SO-DIMM#store-title">В каталог</a>
       </div>
     </section>
 

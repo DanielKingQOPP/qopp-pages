@@ -193,6 +193,9 @@ nav.logo-hide .nav-crumbs{opacity:0;pointer-events:none}
 .agree a:hover{color:#14161c}
 /* --- неактивные «Узнать больше» в каталоге спрятаны, пока у линеек нет своих страниц (решение владельца 05.10.2026) --- */
 .strip-acts .pbtn[aria-disabled="true"]{display:none}
+.strip#all{scroll-margin-top:90px}
+.strip#all .strip-link{text-decoration:none}
+.pbtn.models-link{display:flex;width:fit-content;margin:28px auto 0;min-height:46px;font-size:13px;padding:0 30px;border-radius:13px}
 /* --- логотип в шапке: белый над тёмным, чёрный над светлым, на всех ширинах (01.10.2026) ---
    Основной способ, без скрипта: картинка логотипа прозрачна (остаётся для размера и alt), поверх лежит слой с маской
    по форме логотипа. Слой берёт то, что под ним, обесцвечивает, инвертирует и доводит контраст до предела:
@@ -237,7 +240,8 @@ nav.on-dark .logo img{filter:drop-shadow(0 2px 10px rgba(0,0,0,.55))}
   .strip{display:flex;flex-direction:column}
   .strip .strip-title,.strip .strip-cap{position:static;order:-1;transform:none;width:auto;text-align:left;align-items:flex-start;padding:22px 16px 6px}
   /* «Все модели» по центру, как на большом экране (владелец 07.10.2026) */
-  .strip#all .strip-title{text-align:center;align-items:center}
+  .strip#all .strip-title{position:relative;top:auto;text-align:center;align-items:center}
+  .strip#all.mdark .strip-title{color:var(--mobile-title,#f2f0ea)}
   .strip .strip-title{font-size:20px}
   .strip .st-rushp{justify-content:flex-start;text-align:left} /* подпись RUSH+ слева, как у остальных (встреча 21.10.2026) */
   .strip .et,.strip .cap-big .et{height:20px;margin:0}
@@ -542,7 +546,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <h1 data-t="Такой страницы нет или она в разработке">Такой страницы нет или она в разработке</h1>
     <div class="acts">
       <a class="pbtn pbtn-gold" href="index.html">На главную</a>
-      <a class="pbtn" href="catalog.html">Все товары
+      <a class="pbtn" href="catalog.html">Все Товары
         <svg width="14" height="12" viewBox="0 0 16 12" fill="none" aria-hidden="true"><path d="M1 6h13m0 0-5-5m5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -552,7 +556,7 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
 <nav class="err-nav" aria-label="Быстрые ссылки">
   <div class="in">
     <b>Куда дальше</b>
-    <a href="catalog.html"><strong>Все товары</strong></a>
+    <a href="catalog.html"><strong>Все Товары</strong></a>
     <a href="ssd.html">Внутренние SSD</a>
     <a href="ssd-sata.html">SSD SATA</a>
     <a href="warranty.html">Гарантия</a>
