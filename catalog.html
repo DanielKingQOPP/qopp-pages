@@ -353,8 +353,8 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .store-category:hover{border-color:var(--silver)}
 .store-category[aria-pressed=true]{border-color:var(--ink)}
 .store-category span{font-size:clamp(14px,1.3vw,19px);font-weight:650;line-height:1.4;min-height:2.8em}
-.store-category-art{width:100%;height:172px;position:relative;overflow:hidden;transition:transform .35s ease}
-.store-category img{display:block;width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transform:translateX(var(--tile-x,0)) scale(var(--tile-scale,1.13))}
+.store-category-art{width:100%;height:172px;position:relative;overflow:hidden;mix-blend-mode:multiply;transition:transform .35s ease}
+.store-category img{display:block;width:100%;height:100%;object-fit:contain;transform:translateX(var(--tile-x,0)) scale(var(--tile-scale,1.13))}
 .store-category[data-store-category=ram] img{position:absolute;left:50%;top:50%;width:112%;height:auto;transform:translate(-50%,-50%)}
 .store-category[data-store-category=microsd]{--tile-scale:1.08}
 .store-category[data-store-category=usb]{--tile-scale:1.65;--tile-x:7%}
