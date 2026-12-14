@@ -317,11 +317,17 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 /* На планшетах без наведения настольные выпадающие списки недоступны. */
 @media (max-width:860px),(hover:none){
-  /* Кольцо Q около 44 px, область нажатия 48 × 48 с запасом для хвостика. */
-  .to-top{width:40px;height:40px;padding:0;right:calc(12px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));border:0;overflow:visible}
+  /* Хвост Q выступает на 4 px вправо и на 6 px вниз. При скрытии панели
+     браузера safe-area может быть нулевой даже у скруглённого экрана. */
+  .to-top{
+    width:40px;height:40px;padding:0;border:0;overflow:visible;
+    right:calc(24px + env(safe-area-inset-right,0px));
+    bottom:max(38px,calc(18px + env(safe-area-inset-bottom,0px)));
+  }
   .to-top::after{content:"";position:absolute;inset:-4px}
   .to-top .fx-q{display:block;width:46px;height:47px;left:-2px;top:-1px}
-  .to-top svg:first-child{width:24px;height:24px;transform:translateY(-1.5px)}
+  .to-top .fx-q-face{clip-path:url(#fx-q-light)}
+  .to-top svg:first-child{width:20px;height:20px;transform:translateY(-1.5px)}
   nav .menu-pill,.nav-crumbs{display:none}
   nav .menu-btn,#m-menu{display:flex}
 }
@@ -369,7 +375,7 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     inset 0 0 26px rgba(255,255,255,.1),
     0 10px 26px rgba(44,131,245,.3);
 }
-.pbtn-buy:hover{
+.pbtn-buy:is(:hover,.is-buy-active){
   border-color:rgba(226,238,255,.85);
   background:
     linear-gradient(168deg,rgba(110,175,255,.96),rgba(60,142,250,.98) 64%),
@@ -379,6 +385,10 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     inset 0 -1px 0 rgba(10,40,90,.55),
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
+}
+/* На телефоне возвращаем блик за левый край без второго прохода. */
+@media (hover:none),(max-width:700px){
+  .pbtn-buy:not(:hover,.is-buy-active)::before{transition:none}
 }
 @media (max-width:1024px){
   /* --- шапка --- */
@@ -422,6 +432,50 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 </style>
 <script>
+/* При выборе варианта временно включаем обычное состояние наведения.
+   Если «Где купить» ниже экрана, ждём появления кнопки в кадре. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=document.querySelector('#pbar .pbtn-buy');
+  if(!bar&&!document.getElementById('store-grid'))return;
+  const touch=matchMedia('(hover:none),(max-width:700px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+  const timers=new WeakMap();
+  function reset(button){
+    clearTimeout(timers.get(button));
+    button.classList.remove('is-buy-active');
+  }
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.7)continue;
+      const button=entry.target;
+      reveal.unobserve(button);
+      if(!touch.matches||reduced.matches)continue;
+      button.classList.add('is-buy-active');
+      timers.set(button,setTimeout(()=>reset(button),900));
+    }
+  },{threshold:.7});
+  function highlight(option){
+    if(!touch.matches||reduced.matches)return;
+    const button=option.closest('.store-card')?.querySelector('.store-buy')||bar;
+    if(!button)return;
+    reveal.unobserve(button);
+    reset(button);
+    reveal.observe(button);
+  }
+  document.addEventListener('click',event=>{
+    const option=event.target.closest('button:is([data-store-option],.nvme-opt,.opt):enabled');
+    if(option)highlight(option);
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-store-select]'))highlight(event.target);
+  });
+  function stop(){
+    reveal.disconnect();
+    document.querySelectorAll('.is-buy-active').forEach(reset);
+  }
+  touch.addEventListener('change',stop);
+  reduced.addEventListener('change',stop);
+},{once:true});
 /* Общее состояние и доступность, в том числе для страниц со своими обработчиками меню. */
 document.addEventListener('DOMContentLoaded',()=>{
   const button=document.querySelector('.menu-btn'),menu=document.getElementById('m-menu');

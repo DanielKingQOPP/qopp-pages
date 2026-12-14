@@ -690,11 +690,17 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 /* На планшетах без наведения настольные выпадающие списки недоступны. */
 @media (max-width:860px),(hover:none){
-  /* Кольцо Q около 44 px, область нажатия 48 × 48 с запасом для хвостика. */
-  .to-top{width:40px;height:40px;padding:0;right:calc(12px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));border:0;overflow:visible}
+  /* Хвост Q выступает на 4 px вправо и на 6 px вниз. При скрытии панели
+     браузера safe-area может быть нулевой даже у скруглённого экрана. */
+  .to-top{
+    width:40px;height:40px;padding:0;border:0;overflow:visible;
+    right:calc(24px + env(safe-area-inset-right,0px));
+    bottom:max(38px,calc(18px + env(safe-area-inset-bottom,0px)));
+  }
   .to-top::after{content:"";position:absolute;inset:-4px}
   .to-top .fx-q{display:block;width:46px;height:47px;left:-2px;top:-1px}
-  .to-top svg:first-child{width:24px;height:24px;transform:translateY(-1.5px)}
+  .to-top .fx-q-face{clip-path:url(#fx-q-light)}
+  .to-top svg:first-child{width:20px;height:20px;transform:translateY(-1.5px)}
   nav .menu-pill,.nav-crumbs{display:none}
   nav .menu-btn,#m-menu{display:flex}
 }
@@ -742,7 +748,7 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     inset 0 0 26px rgba(255,255,255,.1),
     0 10px 26px rgba(44,131,245,.3);
 }
-.pbtn-buy:hover{
+.pbtn-buy:is(:hover,.is-buy-active){
   border-color:rgba(226,238,255,.85);
   background:
     linear-gradient(168deg,rgba(110,175,255,.96),rgba(60,142,250,.98) 64%),
@@ -752,6 +758,10 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     inset 0 -1px 0 rgba(10,40,90,.55),
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
+}
+/* На телефоне возвращаем блик за левый край без второго прохода. */
+@media (hover:none),(max-width:700px){
+  .pbtn-buy:not(:hover,.is-buy-active)::before{transition:none}
 }
 @media (max-width:1024px){
   /* --- шапка --- */
@@ -795,6 +805,50 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 }
 </style>
 <script>
+/* При выборе варианта временно включаем обычное состояние наведения.
+   Если «Где купить» ниже экрана, ждём появления кнопки в кадре. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const bar=document.querySelector('#pbar .pbtn-buy');
+  if(!bar&&!document.getElementById('store-grid'))return;
+  const touch=matchMedia('(hover:none),(max-width:700px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce),(forced-colors:active)');
+  const timers=new WeakMap();
+  function reset(button){
+    clearTimeout(timers.get(button));
+    button.classList.remove('is-buy-active');
+  }
+  const reveal=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.intersectionRatio<.7)continue;
+      const button=entry.target;
+      reveal.unobserve(button);
+      if(!touch.matches||reduced.matches)continue;
+      button.classList.add('is-buy-active');
+      timers.set(button,setTimeout(()=>reset(button),900));
+    }
+  },{threshold:.7});
+  function highlight(option){
+    if(!touch.matches||reduced.matches)return;
+    const button=option.closest('.store-card')?.querySelector('.store-buy')||bar;
+    if(!button)return;
+    reveal.unobserve(button);
+    reset(button);
+    reveal.observe(button);
+  }
+  document.addEventListener('click',event=>{
+    const option=event.target.closest('button:is([data-store-option],.nvme-opt,.opt):enabled');
+    if(option)highlight(option);
+  });
+  document.addEventListener('change',event=>{
+    if(event.target.matches('[data-store-select]'))highlight(event.target);
+  });
+  function stop(){
+    reveal.disconnect();
+    document.querySelectorAll('.is-buy-active').forEach(reset);
+  }
+  touch.addEventListener('change',stop);
+  reduced.addEventListener('change',stop);
+},{once:true});
 /* Общее состояние и доступность, в том числе для страниц со своими обработчиками меню. */
 document.addEventListener('DOMContentLoaded',()=>{
   const button=document.querySelector('.menu-btn'),menu=document.getElementById('m-menu');
@@ -1031,33 +1085,19 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
       <path id="fx-q-shape" d="M536 697Q466 724 383 724Q274 724 186.5 677Q99 630 49.5 547.5Q0 465 0 362Q0 259 49.5 176.5Q99 94 186.5 47Q274 0 383 0Q492 0 579 47Q666 94 716 176.5Q766 259 766 362Q766 465 716 547Q704 567 690 585L804 816ZM602 362Q602 297 573.5 246Q545 195 495 166.5Q445 138 383 138Q321 138 271 166.5Q221 195 192.5 246Q164 297 164 362Q164 427 192.5 478Q221 529 271 557.5Q321 586 383 586Q445 586 495 557.5Q545 529 573.5 478Q602 427 602 362Z"/>
       <clipPath id="fxc"><use href="#fx-q-shape"/></clipPath>
       <clipPath id="fxr"><ellipse cx="383" cy="362" rx="383" ry="362"/></clipPath>
+      <!-- Просвет более лёгкого начертания Q. Внешний контур и ход индикатора общие. -->
+      <clipPath id="fx-q-light"><path clip-rule="evenodd" d="M-1 -1H805V817H-1ZM383 634Q443 634 494 614Q544 594 582 557Q619 520 640 470Q661 421 661 362Q661 303 640 254Q619 205 582 168Q544 131 494 111Q443 91 383 91Q323 91 272 111Q221 131 183 168Q146 205 125 254Q104 303 104 362Q104 421 125 470Q146 520 183 557Q221 594 272 614Q323 634 383 634Z"/></clipPath>
       <mask id="fxm"><rect width="804" height="816" fill="#fff"/><ellipse cx="383" cy="362" rx="386" ry="365" fill="#000"/></mask>
     </defs>
-    <use class="g" href="#fx-q-shape"/>
-    <g clip-path="url(#fxc)"><g clip-path="url(#fxr)">
-      <ellipse class="p" cx="383" cy="362" rx="301" ry="293" pathLength="1000" transform="rotate(-90 383 362)" stroke-dasharray="1000" stroke-dashoffset="1000"/>
-    </g></g>
-    <use class="tl" href="#fx-q-shape" mask="url(#fxm)"/>
+    <g class="fx-q-face">
+      <use class="g" href="#fx-q-shape"/>
+      <g clip-path="url(#fxc)"><g clip-path="url(#fxr)">
+        <ellipse class="p" cx="383" cy="362" rx="301" ry="293" pathLength="1000" transform="rotate(-90 383 362)" stroke-dasharray="1000" stroke-dashoffset="1000"/>
+      </g></g>
+      <use class="tl" href="#fx-q-shape" mask="url(#fxm)"/>
+    </g>
   </svg>
 </button>
-<script>
-(()=>{
-  const ring=document.querySelector('#to-top .fx-q'),progress=ring.querySelector('.p');
-  let pending=false;
-  function paint(){
-    pending=false;
-    const max=document.documentElement.scrollHeight-innerHeight;
-    const read=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
-    progress.setAttribute('stroke-dashoffset',(1000*(1-read)).toFixed(1));
-    ring.classList.toggle('full',read>.985);
-  }
-  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
-  addEventListener('scroll',schedule,{passive:true});
-  addEventListener('resize',schedule);
-  addEventListener('pageshow',schedule);
-  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
-})();
-</script>
 <div class="m-menu" id="m-menu" role="navigation" aria-label="Мобильная навигация" aria-hidden="true" inert>
   <button class="mi mm-toggle" id="mm-catalog" type="button" aria-expanded="false" aria-controls="mm-catalog-sub">Каталог<svg class="mm-chevron" width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m2 3 6 5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="mm-sub" id="mm-catalog-sub" hidden>
@@ -1372,15 +1412,35 @@ function subToggle(tid){
 subToggle('mm-catalog');
 subToggle('mm-contacts');
 
-/* наверх */
-const toTop=document.getElementById('to-top');
-addEventListener('scroll',()=>{
-  const s=scrollY>innerHeight*1.2;
-  if(s!==toTop.classList.contains('show'))toTop.classList.toggle('show',s);
-},{passive:true});
-toTop.addEventListener('click',()=>{
-  scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});
-});
+/* Видимость и заполнение Q зависят и от прокрутки, и от высоты окна. */
+(()=>{
+  const button=document.getElementById('to-top');
+  const ring=button.querySelector('.fx-q'),progress=ring.querySelector('.p');
+  const mobile=matchMedia('(max-width:860px),(hover:none)');
+  const product=!!document.querySelector('#store-grid,#pbar');
+  let pending=false;
+  function paint(){
+    pending=false;
+    const max=document.documentElement.scrollHeight-innerHeight;
+    const read=max>0?Math.max(0,Math.min(1,scrollY/max)):0;
+    const threshold=mobile.matches||product
+      ?Math.min(innerHeight*1.2,Math.max(160,max*.35))
+      :innerHeight*1.2;
+    button.classList.toggle('show',scrollY>threshold);
+    progress.setAttribute('stroke-dashoffset',(1000*(1-read)).toFixed(1));
+    ring.classList.toggle('full',read>.985);
+  }
+  function schedule(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+  addEventListener('scroll',schedule,{passive:true});
+  addEventListener('resize',schedule);
+  addEventListener('pageshow',schedule);
+  window.visualViewport?.addEventListener('resize',schedule);
+  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
+  schedule();
+  button.addEventListener('click',()=>{
+    scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  });
+})();
 
 /* ============ fits: что поместится (с 01.10.2026, до 07.10.2026 блок назывался «Сколько влезет») ============
    Блок #fits на страницах карт памяти и флешек: ползунок объёма, цифры пересчитываются на лету.
