@@ -790,10 +790,8 @@ nav .menu-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px}
     inset 0 0 30px rgba(255,255,255,.14),
     0 16px 36px rgba(44,131,245,.42);
 }
-/* На телефоне возвращаем блик за левый край без второго прохода. */
-@media (hover:none),(max-width:700px){
-  .pbtn-buy:not(:hover,.is-buy-active)::before{transition:none}
-}
+/* Только повторный выбор прерывает предыдущий проход блика. */
+.pbtn-buy.is-buy-pending::before{transition:none}
 @media (max-width:1024px){
   /* --- шапка --- */
   .menu-pill .mi{display:inline-flex;align-items:center;min-height:44px}
@@ -853,9 +851,12 @@ document.addEventListener('DOMContentLoaded',()=>{
       if(entry.intersectionRatio<.7)continue;
       const button=entry.target;
       reveal.unobserve(button);
+      button.classList.remove('is-buy-pending');
       if(!touch.matches||reduced.matches)continue;
       button.classList.add('is-buy-active');
-      timers.set(button,setTimeout(()=>reset(button),900));
+      // Через 330 мс полоса уже за правым краем. Снимаем наведение сразу,
+      // чтобы обратный проход начался до замедления за пределами кнопки.
+      timers.set(button,setTimeout(()=>reset(button),330));
     }
   },{threshold:.7});
   function highlight(option){
@@ -864,6 +865,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!button)return;
     reveal.unobserve(button);
     reset(button);
+    button.classList.add('is-buy-pending');
     reveal.observe(button);
   }
   document.addEventListener('click',event=>{
@@ -875,7 +877,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   });
   function stop(){
     reveal.disconnect();
-    document.querySelectorAll('.is-buy-active').forEach(reset);
+    document.querySelectorAll('.is-buy-active,.is-buy-pending').forEach(button=>{
+      button.classList.remove('is-buy-pending');
+      reset(button);
+    });
   }
   touch.addEventListener('change',stop);
   reduced.addEventListener('change',stop);
