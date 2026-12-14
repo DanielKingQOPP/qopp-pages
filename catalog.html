@@ -393,13 +393,16 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
 .store-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .store-card{min-width:0;overflow:hidden;display:flex;flex-direction:column;background:var(--canvas);border-radius:16px}
 .store-media{position:relative;padding:16px 16px 0;isolation:isolate;background:var(--canvas)}
+.store-shot{position:relative}
+.store-warranty{display:none;position:absolute;right:2%;bottom:2%;width:min(26%,96px);height:auto;pointer-events:none}
+.store-shot.is-cover .store-warranty{display:block}
 .store-photo{display:block;position:relative;aspect-ratio:1.2;overflow:hidden;color:inherit;touch-action:pan-y}
-.store-photo img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transform:translate(var(--photo-x,0),var(--photo-y,0)) scale(var(--photo-scale,1));transition:opacity .18s ease}
+.store-photo img{width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:multiply;transform:translate(var(--photo-x,0),var(--photo-y,0)) translate(var(--cover-x,0),var(--cover-y,0)) scale(var(--photo-scale,1)) scale(var(--cover-scale,1));transition:opacity .18s ease}
 .store-photo img[src*="/q7000mn-"][src*="-02-20261130-gallery-"]{filter:brightness(1.045);mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in}
-.store-model-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;container-type:inline-size}
-.store-model-copy{min-width:0;flex:1}
-.store-info .store-model-heading h3{min-width:0;font-size:clamp(20px,8.5cqw,28px)}
-.store-warranty{display:block;width:96px;height:auto;flex:0 0 96px;margin-top:2px}
+/* Keep the same warranty size across cards. Only reframe covers that need clearance. */
+.store-card:is([data-store-model=Q500S],[data-store-model=Q600S]) .store-shot.is-cover{--cover-y:-7%}
+.store-card[data-store-category=microsd] .store-shot.is-cover{--cover-y:-2%}
+.store-card[data-store-model=notebooks-qbook15] .store-shot.is-cover{--cover-scale:.94;--cover-y:-7%}
 .store-category[data-store-category=notebooks] img,.store-card[data-store-model=notebooks-qbook15] .store-photo img{filter:brightness(1.08);mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent);-webkit-mask-composite:source-in}
 .store-frames{display:flex;justify-content:center;align-items:center;min-height:32px;gap:2px}
 .store-frames button{display:flex;align-items:center;justify-content:center;border:0;background:transparent;width:32px;height:32px;padding:0}
@@ -473,6 +476,13 @@ a.fl:hover::after,a.fl:focus-visible::after{transform:scaleX(1);transform-origin
   .store-active{padding:16px 0 0}
   .store-media{padding:12px 20px 0}
   .store-photo{aspect-ratio:1.55}
+  .store-card:is([data-store-model=Q500S],[data-store-model=Q600S]) .store-shot.is-cover{--cover-scale:.94;--cover-y:-11.5%}
+  .store-card[data-store-category=microsd] .store-shot.is-cover{--cover-y:-8.5%}
+  .store-card[data-store-model=ram-epic-6000] .store-shot.is-cover{--cover-y:-1.5%}
+  .store-card:is([data-store-model=ram-me-s-r4],[data-store-model=ram-st-s-r4])[data-store-variant$="-KIT"] .store-shot.is-cover{--cover-y:-4%}
+  .store-card[data-store-model=ram-st-s-r3][data-store-variant$="-KIT"] .store-shot.is-cover{--cover-y:-12%}
+  .store-card[data-store-model=usb-q140fl] .store-shot.is-cover{--cover-y:-4.5%}
+  .store-card[data-store-model=notebooks-qbook15] .store-shot.is-cover{--cover-y:-4%;--cover-x:clamp(-6%,20% - 96px,0%)}
   .store-info{padding:8px 20px 18px}
   .store-info h3{font-size:26px}
   .store-options{margin-top:16px}
@@ -940,28 +950,33 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <label class="store-sort"><span>Сортировка</span><select id="store-sort"><option value="default">По умолчанию</option><option value="capacity">По объёму памяти</option><option value="name">По названию</option></select></label>
     </div>
     <div class="store-active" id="store-active" aria-label="Выбранные фильтры" hidden></div>
-    <div class="store-grid" id="store-grid"><article class="store-card" data-store-model="Q7000MN" data-store-category="ssd" aria-labelledby="title-Q7000MN">
+    <div class="store-grid" id="store-grid"><article class="store-card" data-store-model="Q7000MN" data-store-category="ssd" data-store-variant="Q7000MN-2 ТБ" aria-labelledby="title-Q7000MN">
   <div class="store-media">
-    <a class="store-photo" href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q7000MN, 2 ТБ: характеристики и обзор">
-      <img src="assets/q7000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q7000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q7000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q7000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.99161;--photo-x:-0.993072%;--photo-y:0.578184%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q7000MN, 2 ТБ: характеристики и обзор">
+        <img src="assets/q7000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q7000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q7000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q7000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.99161;--photo-x:-0.993072%;--photo-y:0.578184%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q7000MN"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
-    <div class="store-model-heading"><div class="store-model-copy">
     <p class="store-kind" data-store-kind>M.2 2280 · PCIe 4.0 ×4 · NVMe</p>
-    <h3 id="title-Q7000MN"><a class="store-title-link" data-store-title href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91">Q7000MN</a></h3></div><img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async"></div>
+    <h3 id="title-Q7000MN"><a class="store-title-link" data-store-title href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91">Q7000MN</a></h3>
     <div class="store-options"><fieldset class="store-option" data-option-group="capacity"><legend class="store-option-label">Объём памяти</legend><div><button type="button" data-store-option="capacity" data-store-value="512 ГБ" aria-pressed="false">512 ГБ</button><button type="button" data-store-option="capacity" data-store-value="1 ТБ" aria-pressed="false">1 ТБ</button><button type="button" data-store-option="capacity" data-store-value="2 ТБ" aria-pressed="true">2 ТБ</button></div></fieldset></div>
     <dl class="store-specs" data-store-specs><div><dt>Чтение до</dt><dd>7 000 МБ/с</dd></div><div><dt>Запись до</dt><dd>6 500 МБ/с</dd></div><div><dt>Ресурс записи</dt><dd>1 560 TBW</dd></div></dl>
     <a class="pbtn pbtn-buy store-buy" href="buy.html" aria-label="Где купить Q7000MN, 2 ТБ">Где купить</a>
     <a class="store-details" href="ssd-nvme4.html?model=Q7000MN&amp;capacity=2+%D0%A2%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="Q4000MN" data-store-category="ssd" aria-labelledby="title-Q4000MN">
+<article class="store-card" data-store-model="Q4000MN" data-store-category="ssd" data-store-variant="Q4000MN-2 ТБ" aria-labelledby="title-Q4000MN">
   <div class="store-media">
-    <a class="store-photo" href="ssd-nvme4.html?model=Q4000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q4000MN, 2 ТБ: характеристики и обзор">
-      <img src="assets/q4000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q4000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q4000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q4000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.984389;--photo-x:-1.048287%;--photo-y:0.396758%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-nvme4.html?model=Q4000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q4000MN, 2 ТБ: характеристики и обзор">
+        <img src="assets/q4000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q4000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q4000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q4000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.984389;--photo-x:-1.048287%;--photo-y:0.396758%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q4000MN"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -973,11 +988,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ssd-nvme4.html?model=Q4000MN&amp;capacity=2+%D0%A2%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="Q2000MN" data-store-category="ssd" aria-labelledby="title-Q2000MN">
+<article class="store-card" data-store-model="Q2000MN" data-store-category="ssd" data-store-variant="Q2000MN-2 ТБ" aria-labelledby="title-Q2000MN">
   <div class="store-media">
-    <a class="store-photo" href="ssd-nvme3.html?model=Q2000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q2000MN, 2 ТБ: характеристики и обзор">
-      <img src="assets/q2000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q2000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q2000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q2000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.994945;--photo-x:0.839352%;--photo-y:0.392807%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-nvme3.html?model=Q2000MN&amp;capacity=2+%D0%A2%D0%91" aria-label="Q2000MN, 2 ТБ: характеристики и обзор">
+        <img src="assets/q2000mn-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q2000mn-2tb-01-20261130-gallery-thumb.webp 240w, assets/q2000mn-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q2000MN, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.994945;--photo-x:0.839352%;--photo-y:0.392807%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q2000MN"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -989,11 +1007,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ssd-nvme3.html?model=Q2000MN&amp;capacity=2+%D0%A2%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="Q600S" data-store-category="ssd" aria-labelledby="title-Q600S">
+<article class="store-card" data-store-model="Q600S" data-store-category="ssd" data-store-variant="Q600S-2 ТБ" aria-labelledby="title-Q600S">
   <div class="store-media">
-    <a class="store-photo" href="ssd-sata.html?model=Q600S&amp;capacity=2+%D0%A2%D0%91" aria-label="Q600S, 2 ТБ: характеристики и обзор">
-      <img src="assets/q600s-256gb-01-20261130-gallery-mobile.webp" srcset="assets/q600s-256gb-01-20261130-gallery-thumb.webp 240w, assets/q600s-256gb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q600S, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-sata.html?model=Q600S&amp;capacity=2+%D0%A2%D0%91" aria-label="Q600S, 2 ТБ: характеристики и обзор">
+        <img src="assets/q600s-256gb-01-20261130-gallery-mobile.webp" srcset="assets/q600s-256gb-01-20261130-gallery-thumb.webp 240w, assets/q600s-256gb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q600S, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q600S"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1005,11 +1026,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ssd-sata.html?model=Q600S&amp;capacity=2+%D0%A2%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="Q500S" data-store-category="ssd" aria-labelledby="title-Q500S">
+<article class="store-card" data-store-model="Q500S" data-store-category="ssd" data-store-variant="Q500S-960 ГБ" aria-labelledby="title-Q500S">
   <div class="store-media">
-    <a class="store-photo" href="ssd-sata.html?model=Q500S&amp;capacity=960+%D0%93%D0%91" aria-label="Q500S, 960 ГБ: характеристики и обзор">
-      <img src="assets/q500s-960gb-01-20261130-gallery-mobile.webp" srcset="assets/q500s-960gb-01-20261130-gallery-thumb.webp 240w, assets/q500s-960gb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q500S, 960 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.987654;--photo-x:0.064043%;--photo-y:0.507963%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-sata.html?model=Q500S&amp;capacity=960+%D0%93%D0%91" aria-label="Q500S, 960 ГБ: характеристики и обзор">
+        <img src="assets/q500s-960gb-01-20261130-gallery-mobile.webp" srcset="assets/q500s-960gb-01-20261130-gallery-thumb.webp 240w, assets/q500s-960gb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q500S, 960 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.987654;--photo-x:0.064043%;--photo-y:0.507963%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q500S"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1021,11 +1045,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ssd-sata.html?model=Q500S&amp;capacity=960+%D0%93%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="Q600MS" data-store-category="ssd" aria-labelledby="title-Q600MS">
+<article class="store-card" data-store-model="Q600MS" data-store-category="ssd" data-store-variant="Q600MS-2 ТБ" aria-labelledby="title-Q600MS">
   <div class="store-media">
-    <a class="store-photo" href="ssd-sata.html?model=Q600MS&amp;capacity=2+%D0%A2%D0%91" aria-label="Q600MS, 2 ТБ: характеристики и обзор">
-      <img src="assets/q600ms-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q600ms-2tb-01-20261130-gallery-thumb.webp 240w, assets/q600ms-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q600MS, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.965793;--photo-x:-0.123547%;--photo-y:0.383197%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ssd-sata.html?model=Q600MS&amp;capacity=2+%D0%A2%D0%91" aria-label="Q600MS, 2 ТБ: характеристики и обзор">
+        <img src="assets/q600ms-2tb-01-20261130-gallery-mobile.webp" srcset="assets/q600ms-2tb-01-20261130-gallery-thumb.webp 240w, assets/q600ms-2tb-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q600MS, 2 ТБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.965793;--photo-x:-0.123547%;--photo-y:0.383197%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет или до исчерпания ресурса записи (TBW), что наступит раньше" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q600MS"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1037,11 +1064,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ssd-sata.html?model=Q600MS&amp;capacity=2+%D0%A2%D0%91">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-epic-6000" data-store-category="ram" aria-labelledby="title-ram-epic-6000">
+<article class="store-card" data-store-model="ram-epic-6000" data-store-category="ram" data-store-variant="Q1DDR5-UD/6000/64-KIT" aria-labelledby="title-ram-epic-6000">
   <div class="store-media">
-    <a class="store-photo" href="ram-ddr5.html?model=epic-6000&amp;kit=2&amp;capacity=64" aria-label="DDR5 EPIC 6000, 64 ГБ · 2×32: характеристики и обзор">
-      <img src="assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP EPIC 6000, 64 ГБ, 2 модуля по 32 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.014908;--photo-x:0.051466%;--photo-y:-0.181495%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-ddr5.html?model=epic-6000&amp;kit=2&amp;capacity=64" aria-label="DDR5 EPIC 6000, 64 ГБ · 2×32: характеристики и обзор">
+        <img src="assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr5-ud-6000-64-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP EPIC 6000, 64 ГБ, 2 модуля по 32 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.014908;--photo-x:0.051466%;--photo-y:-0.181495%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR5 EPIC 6000"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1053,11 +1083,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-ddr5.html?model=epic-6000&amp;kit=2&amp;capacity=64">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-qs556" data-store-category="ram" aria-labelledby="title-ram-qs556">
+<article class="store-card" data-store-model="ram-qs556" data-store-category="ram" data-store-variant="Q1DDR5-SOD/5600/32" aria-labelledby="title-ram-qs556">
   <div class="store-media">
-    <a class="store-photo" href="ram-sodimm-ddr5.html?model=qs556&amp;kit=1&amp;capacity=32" aria-label="DDR5 QS556, 32 ГБ · 1×32: характеристики и обзор">
-      <img src="assets/q1ddr5-sod-5600-32-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr5-sod-5600-32-01-20261130-gallery-thumb.webp 240w, assets/q1ddr5-sod-5600-32-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP QS556C4632, 32 ГБ, 1 модуль, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.993865;--photo-x:0.049669%;--photo-y:0.000638%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-sodimm-ddr5.html?model=qs556&amp;kit=1&amp;capacity=32" aria-label="DDR5 QS556, 32 ГБ · 1×32: характеристики и обзор">
+        <img src="assets/q1ddr5-sod-5600-32-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr5-sod-5600-32-01-20261130-gallery-thumb.webp 240w, assets/q1ddr5-sod-5600-32-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP QS556C4632, 32 ГБ, 1 модуль, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.993865;--photo-x:0.049669%;--photo-y:0.000638%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR5 QS556"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1069,11 +1102,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-sodimm-ddr5.html?model=qs556&amp;kit=1&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-hi-u-r4" data-store-category="ram" aria-labelledby="title-ram-hi-u-r4">
+<article class="store-card" data-store-model="ram-hi-u-r4" data-store-category="ram" data-store-variant="Q1DDR4-UD/3600/16-KIT" aria-labelledby="title-ram-hi-u-r4">
   <div class="store-media">
-    <a class="store-photo" href="ram-ddr4.html?model=hi-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 HI-U R4, 32 ГБ · 2×16: характеристики и обзор">
-      <img src="assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP HI-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-ddr4.html?model=hi-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 HI-U R4, 32 ГБ · 2×16: характеристики и обзор">
+        <img src="assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-3600-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP HI-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR4 HI-U R4"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1085,11 +1121,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-ddr4.html?model=hi-u-r4&amp;kit=2&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-me-u-r4" data-store-category="ram" aria-labelledby="title-ram-me-u-r4">
+<article class="store-card" data-store-model="ram-me-u-r4" data-store-category="ram" data-store-variant="Q1DDR4-UD/3200/16-KIT" aria-labelledby="title-ram-me-u-r4">
   <div class="store-media">
-    <a class="store-photo" href="ram-ddr4.html?model=me-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ME-U R4, 32 ГБ · 2×16: характеристики и обзор">
-      <img src="assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ME-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-ddr4.html?model=me-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ME-U R4, 32 ГБ · 2×16: характеристики и обзор">
+        <img src="assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-3200-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ME-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR4 ME-U R4"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1101,11 +1140,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-ddr4.html?model=me-u-r4&amp;kit=2&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-me-s-r4" data-store-category="ram" aria-labelledby="title-ram-me-s-r4">
+<article class="store-card" data-store-model="ram-me-s-r4" data-store-category="ram" data-store-variant="Q1DDR4-SOD/3200/16-KIT" aria-labelledby="title-ram-me-s-r4">
   <div class="store-media">
-    <a class="store-photo" href="ram-sodimm-ddr4.html?model=me-s-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ME-S R4, 32 ГБ · 2×16: характеристики и обзор">
-      <img src="assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ME-S R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.931604;--photo-x:-0.106788%;--photo-y:-0.021329%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-sodimm-ddr4.html?model=me-s-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ME-S R4, 32 ГБ · 2×16: характеристики и обзор">
+        <img src="assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-sod-3200-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ME-S R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.931604;--photo-x:-0.106788%;--photo-y:-0.021329%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR4 ME-S R4"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1117,11 +1159,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-sodimm-ddr4.html?model=me-s-r4&amp;kit=2&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-st-u-r4" data-store-category="ram" aria-labelledby="title-ram-st-u-r4">
+<article class="store-card" data-store-model="ram-st-u-r4" data-store-category="ram" data-store-variant="Q1DDR4-UD/16-KIT" aria-labelledby="title-ram-st-u-r4">
   <div class="store-media">
-    <a class="store-photo" href="ram-ddr4.html?model=st-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ST-U R4, 32 ГБ · 2×16: характеристики и обзор">
-      <img src="assets/q1ddr4-ud-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.004657;--photo-x:-0.200137%;--photo-y:-0.00121%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-ddr4.html?model=st-u-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ST-U R4, 32 ГБ · 2×16: характеристики и обзор">
+        <img src="assets/q1ddr4-ud-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-ud-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-ud-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-U R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.004657;--photo-x:-0.200137%;--photo-y:-0.00121%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR4 ST-U R4"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1133,11 +1178,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-ddr4.html?model=st-u-r4&amp;kit=2&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-st-s-r4" data-store-category="ram" aria-labelledby="title-ram-st-s-r4">
+<article class="store-card" data-store-model="ram-st-s-r4" data-store-category="ram" data-store-variant="Q1DDR4-SOD/16-KIT" aria-labelledby="title-ram-st-s-r4">
   <div class="store-media">
-    <a class="store-photo" href="ram-sodimm-ddr4.html?model=st-s-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ST-S R4, 32 ГБ · 2×16: характеристики и обзор">
-      <img src="assets/q1ddr4-sod-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-sod-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-sod-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-S R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.040404;--photo-x:-0.295818%;--photo-y:0.278775%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-sodimm-ddr4.html?model=st-s-r4&amp;kit=2&amp;capacity=32" aria-label="DDR4 ST-S R4, 32 ГБ · 2×16: характеристики и обзор">
+        <img src="assets/q1ddr4-sod-16-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr4-sod-16-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr4-sod-16-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-S R4 K2/32, 32 ГБ, 2 модуля по 16 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.040404;--photo-x:-0.295818%;--photo-y:0.278775%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR4 ST-S R4"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1149,11 +1197,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-sodimm-ddr4.html?model=st-s-r4&amp;kit=2&amp;capacity=32">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-st-u-r3" data-store-category="ram" aria-labelledby="title-ram-st-u-r3">
+<article class="store-card" data-store-model="ram-st-u-r3" data-store-category="ram" data-store-variant="Q1DDR3-UD/8-KIT" aria-labelledby="title-ram-st-u-r3">
   <div class="store-media">
-    <a class="store-photo" href="ram-ddr3.html?model=st-u-r3&amp;kit=2&amp;capacity=16" aria-label="DDR3 ST-U R3, 16 ГБ · 2×8: характеристики и обзор">
-      <img src="assets/q1ddr3-ud-8-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr3-ud-8-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr3-ud-8-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-U R3 K2/16, 16 ГБ, 2 модуля по 8 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-ddr3.html?model=st-u-r3&amp;kit=2&amp;capacity=16" aria-label="DDR3 ST-U R3, 16 ГБ · 2×8: характеристики и обзор">
+        <img src="assets/q1ddr3-ud-8-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr3-ud-8-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr3-ud-8-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-U R3 K2/16, 16 ГБ, 2 модуля по 8 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR3 ST-U R3"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1165,11 +1216,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-ddr3.html?model=st-u-r3&amp;kit=2&amp;capacity=16">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="ram-st-s-r3" data-store-category="ram" aria-labelledby="title-ram-st-s-r3">
+<article class="store-card" data-store-model="ram-st-s-r3" data-store-category="ram" data-store-variant="Q1DDR3-SOD/8-KIT" aria-labelledby="title-ram-st-s-r3">
   <div class="store-media">
-    <a class="store-photo" href="ram-sodimm-ddr3.html?model=st-s-r3&amp;kit=2&amp;capacity=16" aria-label="DDR3 ST-S R3, 16 ГБ · 2×8: характеристики и обзор">
-      <img src="assets/q1ddr3-sod-8-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr3-sod-8-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr3-sod-8-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-S R3 K2/16, 16 ГБ, 2 модуля по 8 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.354189;--photo-x:0.170886%;--photo-y:-0.615318%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="ram-sodimm-ddr3.html?model=st-s-r3&amp;kit=2&amp;capacity=16" aria-label="DDR3 ST-S R3, 16 ГБ · 2×8: характеристики и обзор">
+        <img src="assets/q1ddr3-sod-8-kit-01-20261130-gallery-mobile.webp" srcset="assets/q1ddr3-sod-8-kit-01-20261130-gallery-thumb.webp 240w, assets/q1ddr3-sod-8-kit-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP ST-S R3 K2/16, 16 ГБ, 2 модуля по 8 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.354189;--photo-x:0.170886%;--photo-y:-0.615318%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-lifetime-20261130.svg" alt="Бессрочная гарантия QOPP" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии DDR3 ST-S R3"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1181,11 +1235,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="ram-sodimm-ddr3.html?model=st-s-r3&amp;kit=2&amp;capacity=16">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="microsd-base" data-store-category="microsd" aria-labelledby="title-microsd-base">
+<article class="store-card" data-store-model="microsd-base" data-store-category="microsd" data-store-variant="Q1Msd-1/128" aria-labelledby="title-microsd-base">
   <div class="store-media">
-    <a class="store-photo" href="microsd-product.html?model=base&amp;capacity=128" aria-label="BASE, 128 ГБ: характеристики и обзор">
-      <img src="assets/q1msd-1-128-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-1-128-01-20261130-gallery-thumb.webp 240w, assets/q1msd-1-128-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP BASE, 128 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.006024;--photo-x:0.097242%;--photo-y:0.201012%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="microsd-product.html?model=base&amp;capacity=128" aria-label="BASE, 128 ГБ: характеристики и обзор">
+        <img src="assets/q1msd-1-128-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-1-128-01-20261130-gallery-thumb.webp 240w, assets/q1msd-1-128-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP BASE, 128 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.006024;--photo-x:0.097242%;--photo-y:0.201012%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-10-20261130.svg" alt="Гарантия QOPP 10 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии BASE"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1197,11 +1254,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="microsd-product.html?model=base&amp;capacity=128">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="microsd-rush" data-store-category="microsd" aria-labelledby="title-microsd-rush">
+<article class="store-card" data-store-model="microsd-rush" data-store-category="microsd" data-store-variant="Q1Msd-256/U3" aria-labelledby="title-microsd-rush">
   <div class="store-media">
-    <a class="store-photo" href="microsd-product.html?model=rush&amp;capacity=256" aria-label="RUSH, 256 ГБ: характеристики и обзор">
-      <img src="assets/q1msd-256-u3-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-256-u3-01-20261130-gallery-thumb.webp 240w, assets/q1msd-256-u3-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP RUSH, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.991098;--photo-x:0.599267%;--photo-y:-0.915193%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="microsd-product.html?model=rush&amp;capacity=256" aria-label="RUSH, 256 ГБ: характеристики и обзор">
+        <img src="assets/q1msd-256-u3-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-256-u3-01-20261130-gallery-thumb.webp 240w, assets/q1msd-256-u3-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP RUSH, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:0.991098;--photo-x:0.599267%;--photo-y:-0.915193%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-10-20261130.svg" alt="Гарантия QOPP 10 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии RUSH"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1213,11 +1273,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="microsd-product.html?model=rush&amp;capacity=256">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="microsd-rushplus" data-store-category="microsd" aria-labelledby="title-microsd-rushplus">
+<article class="store-card" data-store-model="microsd-rushplus" data-store-category="microsd" data-store-variant="Q1Msd-512 А2" aria-labelledby="title-microsd-rushplus">
   <div class="store-media">
-    <a class="store-photo" href="microsd-product.html?model=rushplus&amp;capacity=512" aria-label="RUSH+, 512 ГБ: характеристики и обзор">
-      <img src="assets/q1msd-512-2-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-512-2-01-20261130-gallery-thumb.webp 240w, assets/q1msd-512-2-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP RUSH+, 512 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.01059;--photo-x:0.044684%;--photo-y:0.248317%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="microsd-product.html?model=rushplus&amp;capacity=512" aria-label="RUSH+, 512 ГБ: характеристики и обзор">
+        <img src="assets/q1msd-512-2-01-20261130-gallery-mobile.webp" srcset="assets/q1msd-512-2-01-20261130-gallery-thumb.webp 240w, assets/q1msd-512-2-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP RUSH+, 512 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1.01059;--photo-x:0.044684%;--photo-y:0.248317%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-10-20261130.svg" alt="Гарантия QOPP 10 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии RUSH+"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1229,11 +1292,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="microsd-product.html?model=rushplus&amp;capacity=512">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="usb-q120fl" data-store-category="usb" aria-labelledby="title-usb-q120fl">
+<article class="store-card" data-store-model="usb-q120fl" data-store-category="usb" data-store-variant="Q2USB3-1/128" aria-labelledby="title-usb-q120fl">
   <div class="store-media">
-    <a class="store-photo" href="usb-product.html?model=q120fl&amp;capacity=128" aria-label="Q120FL, 128 ГБ: характеристики и обзор">
-      <img src="assets/q2usb3-1-128-01-20261130-gallery-mobile.webp" srcset="assets/q2usb3-1-128-01-20261130-gallery-thumb.webp 240w, assets/q2usb3-1-128-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q120FL, 128 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="usb-product.html?model=q120fl&amp;capacity=128" aria-label="Q120FL, 128 ГБ: характеристики и обзор">
+        <img src="assets/q2usb3-1-128-01-20261130-gallery-mobile.webp" srcset="assets/q2usb3-1-128-01-20261130-gallery-thumb.webp 240w, assets/q2usb3-1-128-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q120FL, 128 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии Q120FL"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button><button type="button" data-store-frame="3" aria-label="Фото 4" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1245,11 +1311,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="usb-product.html?model=q120fl&amp;capacity=128">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="usb-q140fl" data-store-category="usb" aria-labelledby="title-usb-q140fl">
+<article class="store-card" data-store-model="usb-q140fl" data-store-category="usb" data-store-variant="Q1USB3-2/256" aria-labelledby="title-usb-q140fl">
   <div class="store-media">
-    <a class="store-photo" href="usb-product.html?model=q140fl&amp;capacity=256" aria-label="USB 3.2 Small, 256 ГБ: характеристики и обзор">
-      <img src="assets/q1usb3-2-256-01-20261130-gallery-mobile.webp" srcset="assets/q1usb3-2-256-01-20261130-gallery-thumb.webp 240w, assets/q1usb3-2-256-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q140FL, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="usb-product.html?model=q140fl&amp;capacity=256" aria-label="USB 3.2 Small, 256 ГБ: характеристики и обзор">
+        <img src="assets/q1usb3-2-256-01-20261130-gallery-mobile.webp" srcset="assets/q1usb3-2-256-01-20261130-gallery-thumb.webp 240w, assets/q1usb3-2-256-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP Q140FL, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии USB 3.2 Small"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button><button type="button" data-store-frame="3" aria-label="Фото 4" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1261,11 +1330,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="usb-product.html?model=q140fl&amp;capacity=256">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="usb-big" data-store-category="usb" aria-labelledby="title-usb-big">
+<article class="store-card" data-store-model="usb-big" data-store-category="usb" data-store-variant="Q1USB3-3/256" aria-labelledby="title-usb-big">
   <div class="store-media">
-    <a class="store-photo" href="usb-product.html?model=big&amp;capacity=256" aria-label="USB 3.2 BIG, 256 ГБ: характеристики и обзор">
-      <img src="assets/q1usb3-3-256-01-20261130-gallery-mobile.webp" srcset="assets/q1usb3-3-256-01-20261130-gallery-thumb.webp 240w, assets/q1usb3-3-256-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP USB 3.2 BIG, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="usb-product.html?model=big&amp;capacity=256" aria-label="USB 3.2 BIG, 256 ГБ: характеристики и обзор">
+        <img src="assets/q1usb3-3-256-01-20261130-gallery-mobile.webp" srcset="assets/q1usb3-3-256-01-20261130-gallery-thumb.webp 240w, assets/q1usb3-3-256-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP USB 3.2 BIG, 256 ГБ, вид спереди" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-5-20261130.svg" alt="Гарантия QOPP 5 лет" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии USB 3.2 BIG"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1277,11 +1349,14 @@ html.vt-in .c-hero.reveal .part:not(.side-label),html.vt-in .conf.reveal .part,h
     <a class="store-details" href="usb-product.html?model=big&amp;capacity=256">Подробнее о модели</a>
   </div>
 </article>
-<article class="store-card" data-store-model="notebooks-qbook15" data-store-category="notebooks" aria-labelledby="title-notebooks-qbook15">
+<article class="store-card" data-store-model="notebooks-qbook15" data-store-category="notebooks" data-store-variant="QBOOK15-1/2TB/16GB" aria-labelledby="title-notebooks-qbook15">
   <div class="store-media">
-    <a class="store-photo" href="qbook-product.html?processor=n100&amp;ram=16&amp;capacity=2000" aria-label="QBOOK 15, Intel N100 · 16 ГБ · 2 ТБ: характеристики и обзор">
-      <img src="assets/qbook15-01-20261130-gallery-mobile.webp" srcset="assets/qbook15-01-20261130-gallery-thumb.webp 240w, assets/qbook15-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP QBOOK 15, 2 ТБ, 16 ГБ · DDR4, ракурс 1" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
-    </a>
+    <div class="store-shot is-cover">
+      <a class="store-photo" href="qbook-product.html?processor=n100&amp;ram=16&amp;capacity=2000" aria-label="QBOOK 15, Intel N100 · 16 ГБ · 2 ТБ: характеристики и обзор">
+        <img src="assets/qbook15-01-20261130-gallery-mobile.webp" srcset="assets/qbook15-01-20261130-gallery-thumb.webp 240w, assets/qbook15-01-20261130-gallery-mobile.webp 1560w" sizes="(max-width:600px) calc(100vw - 40px), (max-width:1100px) 40vw, 28vw" alt="QOPP QBOOK 15, 2 ТБ, 16 ГБ · DDR4, ракурс 1" width="1560" height="1500" loading="lazy" decoding="async" style="--photo-scale:1;--photo-x:0%;--photo-y:0%">
+      </a>
+      <img class="store-warranty" src="assets/qopp-warranty-3-1-20261214.svg" alt="Гарантия QOPP 3 года на процессор, оперативную память и SSD, 1 год на остальные компоненты. В гарантию не входит ПО" width="443" height="269" loading="lazy" decoding="async">
+    </div>
     <div class="store-frames" aria-label="Фотографии QBOOK 15"><button type="button" data-store-frame="0" aria-label="Фото 1" aria-pressed="true"><span></span></button><button type="button" data-store-frame="1" aria-label="Фото 2" aria-pressed="false"><span></span></button><button type="button" data-store-frame="2" aria-label="Фото 3" aria-pressed="false"><span></span></button><button type="button" data-store-frame="3" aria-label="Фото 4" aria-pressed="false"><span></span></button><button type="button" data-store-frame="4" aria-label="Фото 5" aria-pressed="false"><span></span></button></div>
   </div>
   <div class="store-info">
@@ -1587,6 +1662,7 @@ toTop.addEventListener('click',()=>{
   function frame(m,index){
     const card=cards.get(m.id),v=current(m);index=(index+v.photos.length)%v.photos.length;frames.set(m.id,index);
     const p=v.photos[index],img=card.querySelector('.store-photo img');
+    card.querySelector('.store-shot').classList.toggle('is-cover',index===0);
     img.srcset=p.thumb+' 240w, '+p.src+' 1560w';img.src=p.src;img.alt=p.alt;
     img.style.setProperty('--photo-scale',p.scale);img.style.setProperty('--photo-x',p.x+'%');img.style.setProperty('--photo-y',p.y+'%');
     card.querySelectorAll('[data-store-frame]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
